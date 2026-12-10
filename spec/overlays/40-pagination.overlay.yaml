@@ -1,0 +1,711 @@
+overlay: 1.0.0
+info:
+  title: Pagination style and nullable next_page_path
+  version: 2026-12-09
+actions:
+  - target: $.paths['/bank_accounts'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/bills'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/bills/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/bank_balances'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/board_members'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/homeowners'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/homeowner_ledgers'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/ca/renters'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/rules'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/units'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/ca/violations'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/charges'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/ca/associations'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/corporate_entities'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/corporate_entities/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/custom_fields'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/delinquent_charges'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/folders'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/gl_accounts'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/gl_details'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/inventories'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/inventory_locations'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/jobs'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/journal_entries'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/late_fee_policies'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/leads'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 100
+        sizeSettable: true
+  - target: $.paths['/leads/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/leases'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/leases/renewal_pricings'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/listings'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 100
+        sizeSettable: true
+  - target: $.paths['/occupancies/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/occupancies/documents'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 50
+        sizeSettable: true
+  - target: $.paths['/owners'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/owners/{ownerId}'].get
+    description: "Single-record GET: returns { data: <record> }."
+    update:
+      x-sdk-pagination: none
+      x-sdk-response-shape: data
+  - target: $.paths['/owners/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/owners/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/owner_groups'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/payables'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/portfolios'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/properties'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/properties/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/properties/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/properties/marketing_photos'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/properties/photos'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/property_groups'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/purchase_orders'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/recurring_charges'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/rental_applications'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/rental_applications/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/showings'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 500
+        sizeSettable: true
+  - target: $.paths['/tenants'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/tenants/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/tenant_ledgers'].get
+    description: Paged via next_page_path; this endpoint declares no page parameter.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        sizeSettable: false
+  - target: $.paths['/units'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/units/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/units/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/units/photos'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/unit_types'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/unit_types/photos'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/unit_types/marketing_photos'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/users'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/vendors'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/vendors/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/work_orders'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/work_orders/attachments'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.paths['/work_orders/notes'].get
+    description: Paged via next_page_path; page[size] accepted.
+    update:
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1000
+        sizeSettable: true
+  - target: $.components.schemas['BankAccounts'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Bills'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Bill.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CABankBalances'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CABoardMembers'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CAHomeowners'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CaHomeownerLedgers'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CARenters'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CARules'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CAUnits'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CAViolations'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Charges'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CommunityAssociations'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CorporateEntities'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CorporateEntity.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['CustomFields'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['DelinquentCharges'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Folders'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['GlAccounts'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['GlDetails'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Inventories'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['InventoryLocations'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Jobs'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['JournalEntries'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['LateFeePolicies'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Leads'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Leads.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Listings'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Occupancy.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['OccupancyDocuments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Owners'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Owner.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Owners.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['OwnerGroups'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Payables'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Portfolios'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Properties'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Properties.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Properties.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Properties.MarketingPhotos'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Properties.Photos'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['PropertyGroups'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['PurchaseOrders'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['RecurringCharges'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['RentalApplications'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['RentalApplications.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Showings'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Tenants'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Tenants.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['TenantLedgers'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Units'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Unit.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Units.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Units.Photos'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['UnitTypes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['UnitTypes.Photos'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['UnitTypes.MarketingPhotos'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Users'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Vendors'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['Vendors.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['WorkOrders'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['WorkOrder.Attachments'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true
+  - target: $.components.schemas['WorkOrders.Notes'].properties.next_page_path
+    description: next_page_path is null on the last page (spec prose; observed in production clients).
+    update:
+      nullable: true

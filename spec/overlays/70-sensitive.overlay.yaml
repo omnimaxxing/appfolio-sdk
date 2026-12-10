@@ -1,0 +1,133 @@
+overlay: 1.0.0
+info:
+  title: Sensitive fields
+  version: 2026-12-09
+actions:
+  - target: $.paths['/vendors'].post.requestBody.content['application/json'].schema.properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.paths['/vendors'].post.requestBody.content['application/json'].schema.properties.BankAccountRoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.paths['/vendors'].post.requestBody.content['application/json'].schema.properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.paths['/vendors/{vendorId}'].patch.requestBody.content['application/json'].schema.properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateBankAccount.properties.RoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.CABankBalance.properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['RentalApplication.BulkCreate'].properties.Applicant.properties.DateOfBirth
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['RentalApplication.BulkCreate'].properties.Applicant.properties.DriversLicenseNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['RentalApplication.BulkCreate'].properties.Applicant.properties.TaxPayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Create'].properties.BankAccountRoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Create'].properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Create'].properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Update'].properties.BankAccountRoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Update'].properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['Owner.Update'].properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateOwner.properties.BankAccountRoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateOwner.properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateOwner.properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.Tenant.properties.BirthDate
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.Tenant.properties.SocialSecurityNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.CollectionsTenant.properties.Birthdate
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.CollectionsTenant.properties.DriversLicenseNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.CollectionsTenant.properties.SocialSecurityNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.Vendor.properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateVendor.properties.TaxpayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateVendor.properties.BankAccountRoutingNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.BulkCreateVendor.properties.BankAccountNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.RentalApplication.properties.Applicant.properties.DateOfBirth
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.RentalApplication.properties.Applicant.properties.TaxPayerId
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas.RentalApplication.properties.Applicant.properties.DriversLicenseNumber
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['RentalApplication.BulkCreate.Dependent'].properties.Birthdate
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true
+  - target: $.components.schemas['RentalApplication.Dependent'].properties.Birthdate
+    description: "Sensitive personal or banking data: stripped from responses by default, never logged."
+    update:
+      x-sdk-sensitive: true

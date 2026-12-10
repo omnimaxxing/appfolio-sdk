@@ -1,0 +1,39 @@
+operations:
+  getCharges:
+    summary: List charges
+  createCharge:
+    summary: Create a charge on an occupancy
+  bulkCreateCharge:
+    summary: Create several charges
+    description: AppFolio deprecated this endpoint in favor of the async job version.
+  bulkCreateChargeAsync:
+    summary: Create several charges as a background job
+  createChargeAttachment:
+    summary: Attach a file to a charge
+fields:
+  AmountDue: ""
+  ChargedOn: Date of the charge.
+  PostedOn: Date the charge is posted.
+  Description: Text describing the charge.
+  GlAccountId: ID of the general ledger account the charge posts to.
+  OccupancyId: ID of the occupancy the charge is billed to.
+  PropertyId: Only charges at this property.
+  attribute: Name of the field the error is about.
+  message: What went wrong.
+  errors: Errors for this row, if it failed.
+types:
+  ChargeListFilterFields:
+    Id: Only charges with this ID, or one of these IDs.
+  ChargeCreateResponse:
+    Id: ID of the charge that was created.
+  ChargeAttachmentCreateResponse:
+    Id: ID of the attachment that was created.
+  ChargeBulkCreateParams.Data:
+    ReferenceId: Your own ID for this row. AppFolio echoes it on the row's result, so you can match results to inputs.
+  ChargeBulkCreateResponse:
+    data: Result for each submitted row.
+  ChargeBulkCreateResponse.Data:
+    ReferenceId: The ReferenceId you sent with this row.
+    data: The charge created for this row.
+  ChargeBulkCreateResponse.Data.Data:
+    Id: ID of the charge that was created.

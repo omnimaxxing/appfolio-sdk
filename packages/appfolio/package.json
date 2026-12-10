@@ -1,0 +1,83 @@
+{
+  "name": "appfolio-sdk",
+  "version": "0.1.0",
+  "description": "Unofficial, typed TypeScript SDK for the AppFolio Database API (v0): every endpoint, OAuth, rate limits, retries, pagination, async jobs, webhooks, and a mock for tests.",
+  "keywords": [
+    "appfolio",
+    "appfolio-api",
+    "appfolio-sdk",
+    "property-management",
+    "real-estate",
+    "typescript",
+    "sdk",
+    "api-client",
+    "webhooks",
+    "nextjs"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omnimaxxing/appfolio-sdk.git",
+    "directory": "packages/appfolio"
+  },
+  "homepage": "https://github.com/omnimaxxing/appfolio-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/omnimaxxing/appfolio-sdk/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "appfolio-sdk-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./utils": {
+      "appfolio-sdk-source": "./src/utils/index.ts",
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "./node": {
+      "appfolio-sdk-source": "./src/node/index.ts",
+      "types": "./dist/node/index.d.ts",
+      "default": "./dist/node/index.js"
+    },
+    "./webhooks": {
+      "appfolio-sdk-source": "./src/webhooks/index.ts",
+      "types": "./dist/webhooks/index.d.ts",
+      "default": "./dist/webhooks/index.js"
+    },
+    "./testing": {
+      "appfolio-sdk-source": "./src/testing/index.ts",
+      "types": "./dist/testing/index.d.ts",
+      "default": "./dist/testing/index.js"
+    },
+    "./package.json": "./package.json",
+    "./schemas/*": "./dist/schemas/*"
+  },
+  "files": [
+    "dist",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "api.md",
+    "llms.txt",
+    "docs",
+    "skill",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "pnpm run build",
+    "build": "tsc -p tsconfig.build.json && node scripts/build-schemas.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.core.json --noEmit",
+    "test:types": "tsc -p test/types/tsconfig.json --noEmit"
+  },
+  "dependencies": {},
+  "bin": {
+    "appfolio-sdk": "./dist/bin/appfolio-sdk.js"
+  }
+}

@@ -1,0 +1,55 @@
+operations:
+  getLeads:
+    summary: List leads
+  createLead:
+    summary: Add a new lead
+  updateLead:
+    summary: Change a lead's details
+  getLeadsNotes:
+    summary: List lead notes
+  createLeadNote:
+    summary: Attach a note to a lead
+  updateLeadNote:
+    summary: Edit a lead note
+fields:
+  AdditionalOccupants: How many other people would live in the unit with the prospect.
+  AssignedUserId: ID of the user the lead is assigned to; that user needs a suitable role, such as Leasing Agent.
+  CreditScore: Credit score recorded for the prospect.
+  DesiredMoveIn: Date the prospect wants to move in.
+  Duplicate: Whether this lead duplicates an existing lead.
+  OriginalLeadId: The earlier lead this one was flagged as a copy of.
+  GuestCardId: ID of the lead's guest card; lead notes are addressed by it.
+  HasCats: ""
+  HasDogs: ""
+  HasOtherPet: Whether the prospect has a pet other than a cat or dog.
+  InactiveReason: Why the lead is inactive.
+  Link: ""
+  MaxRent: Most rent the prospect is willing to pay.
+  Messages: Messages recorded on the lead, each with the property and unit it was about.
+  MiddleInitial: ""
+  MonthlyIncome: The prospect's income per month.
+  RentalApplicationId: ID of the rental application linked to this lead.
+  RentalApplicationGroupId: ID of the rental application group linked to this lead.
+  Source: Where the lead came from.
+  Status: Stage the lead has reached in the leasing process.
+  UnitIds: IDs of the units the lead is interested in.
+types:
+  Lead:
+    PropertyId: Property the lead is interested in.
+  Lead.Message:
+    Message: Text of the message.
+    Source: Where the message came from.
+    Timestamp: When the message was sent or received, in UTC.
+  LeadCreateParams:
+    PropertyId: Property the lead is interested in.
+  LeadCreateParams.Message:
+    Message: Text of the message.
+    Source: Where the message came from.
+    Timestamp: When the message was sent or received, in UTC.
+  LeadListFilterFields:
+    Id: Only leads with these IDs.
+    PropertyId: ""
+  LeadNoteListFilterFields:
+    GuestCardId: ""
+  LeadNote:
+    EntityId: ID of the record this note is on.

@@ -1,0 +1,33 @@
+operations:
+  getBankAccounts:
+    summary: List bank accounts
+  bulkCreateBankAccounts:
+    summary: Create several bank accounts
+    description: Answers directly rather than with a job; each row's result carries the new bank account's ID.
+fields:
+  AccountName: Name of this bank account.
+  BankName: Name of the bank that holds the account.
+  LegalEntityName: ""
+  AccountType: Kind of bank account.
+  NextCheckNumber: Number of the next check to be written from this account.
+  AccountNumber: Account number at the bank.
+  RoutingNumber: Routing number of the bank.
+  BankAddress1: First line of the bank's street address.
+  BankAddress2: Second line of the bank's street address.
+  BankCity: City of the bank's address.
+  BankState: State of the bank's address.
+  BankZip: ZIP code of the bank's address.
+  CompanyNameOnChecks: Company name to show on checks written from this account.
+  CompanyAddress1: First line of the company's street address.
+  CompanyAddress2: Second line of the company's street address.
+  CompanyCity: City of the company's address.
+  CompanyState: State of the company's address.
+  CompanyZip: ZIP code of the company's address.
+types:
+  BankAccountListFilters:
+    Id: Only the bank accounts with these IDs; several IDs allowed.
+    AccountType: Only accounts of these types; several allowed.
+  BankAccountBulkCreateResponse:
+    data: Results for the submitted rows.
+  BankAccountBulkCreateResponse.Data:
+    BankAccountId: ID of the bank account created from this row.

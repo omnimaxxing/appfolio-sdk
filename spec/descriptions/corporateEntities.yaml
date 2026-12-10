@@ -1,0 +1,22 @@
+operations:
+  getCorporateEntities:
+    summary: List corporate entities
+  listCorporateEntityAttachments:
+    summary: List corporate entity attachments
+  createCorporateEntityAttachment:
+    summary: Attach a file to a corporate entity
+    params:
+      CorporateEntityId: The corporate entity the file is attached to, by ID.
+fields:
+  DisplayName: Name the corporate entity is shown under.
+  Hidden: Whether the corporate entity is hidden (archived).
+types:
+  CorporateEntityAttachment:
+    Name: Name of the attachment.
+  CorporateEntityListFilterFields:
+    Id: Only the corporate entity with this ID.
+    Ids: Only corporate entities with these IDs.
+    Name: Only corporate entities matching this name.
+    HiddenAtFrom: Only corporate entities hidden since this moment.
+  CorporateEntityAttachmentListFilterFields:
+    CorporateEntityId: Only attachments of this corporate entity.

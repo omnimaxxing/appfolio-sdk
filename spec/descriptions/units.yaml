@@ -1,0 +1,156 @@
+operations:
+  getUnits:
+    summary: List units
+  updateUnit:
+    summary: Edit a unit's details
+  bulkCreateUnits:
+    summary: Create several units
+  bulkUpdateUnits:
+    summary: Update several units
+  listUnitAttachments:
+    summary: List unit attachments
+  createUnitAttachment:
+    summary: Attach a file to a unit
+  getUnitsNotes:
+    summary: List unit notes
+  createUnitNote:
+    summary: Post a note against a unit
+  updateUnitNote:
+    summary: Update a unit note
+  getUnitsPhotos:
+    summary: List unit photos
+  createUnitPhoto:
+    summary: Attach a new photo to a unit
+  updateUnitPhoto:
+    summary: Reorder a unit photo
+  deleteUnitPhoto:
+    summary: Delete a unit photo
+  putUnitPricingMatrix:
+    summary: Replace a unit's pricing matrix
+  putBulkUnitPricingMatrix:
+    summary: Set the pricing matrices of several units
+  putBulkUnitPricingMatrixAsync:
+    summary: Set the pricing matrices of several units as an async job
+fields:
+  Name: The unit's name or label, such as a number.
+  Description: Description of the unit.
+  CustomFields: Custom field values on the unit.
+  Type: Data type of the custom field.
+  Value: Value the custom field holds on the unit.
+  OptionId: ID of the selected option, for select-type custom fields.
+  OptionValue: Text of the selected option, for select-type custom fields.
+  SquareFeet: Square footage of the unit.
+  ListedMarketRent: ""
+  ListedRent: ""
+  MarketRent: Market rent for the unit (the rent it is expected to command).
+  AdvertiseUsingListedMarketRent: ""
+  Status: Current occupancy state of the unit.
+  CurrentOccupancyId: ID of the occupancy currently in the unit.
+  UnitGroupId: ""
+  LeasingType: How the unit is leased, as a whole unit or by individual bed.
+  MaintenanceNotes: Maintenance-related notes about the unit.
+  MarketingTitle: Headline used when the unit is marketed.
+  MarketingDescription: Description used when the unit is marketed.
+  NonRevenue: Whether the unit is a non-revenue unit, one not rented out for income.
+  NonRevenueType: Why the unit is non-revenue.
+  NonRevenueStart: Date the non-revenue status starts.
+  ApplicationURL: Link where prospects can apply for the unit.
+  AppliancesIncluded: Appliances that come with the unit.
+  UtilitiesIncluded: Utilities included with the unit.
+  AcceptingApplications: Whether the unit is currently accepting rental applications.
+  PostedToInternet: ""
+  PostedToWebsite: ""
+  YouTubeURL: Link to a YouTube video of the unit.
+  Link: ""
+  Deposit: Deposit amount for the unit.
+  ApplicationFee: Fee charged to apply for the unit.
+  CatsAllowed: Whether cats are allowed in the unit.
+  DogsAllowed: Which dogs are allowed in the unit, if any.
+  Tags: Labels attached to the unit.
+  UnitType: Unit type the unit belongs to, as text. `UnitTypeId` holds its ID.
+  UnitTypeId: ID of the unit type the unit belongs to.
+  RentStatus: Rent regulation status of the unit, if any.
+  Amenities: Names of the unit's amenities.
+  Price: Price for this pricing entry.
+  HvacFilters: HVAC filters used in the unit.
+  Length: ""
+  Width: ""
+  Thickness: ""
+  Quantity: Number of filters of this kind.
+  Model: ""
+  Brand: Brand of the filter.
+  HvacDetail: HVAC filter details for the unit.
+  ConfirmedNoFiltersNeeded: Whether it has been confirmed that the unit needs no HVAC filters.
+  RentReady: Whether the unit is rent ready, meaning ready to be rented.
+  AvailableOn: Date the unit becomes available.
+  LastInspectedDate: Day of the unit's most recent inspection.
+  ReadyForShowingOn: Day from which the unit can be shown to prospects.
+  Position: Where the photo sits in the unit's photo display order.
+  PricingMatrix: Pricing entries for the unit, each with a start date, optional expiration date, price and lease term.
+  StartDate: Date the price starts to apply.
+  ExpirationDate: Date the price stops applying.
+  LeaseTerm: Lease length the price applies to.
+types:
+  Unit:
+    PropertyId: Property the unit belongs to.
+    Amenities: Amenities of the unit, each with a name and price.
+  Unit.Amenity:
+    Name: Name of the amenity.
+    Price: Price of the amenity.
+  Unit.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+  Unit.CustomFields:
+    CustomFieldId: Details of one custom field on the unit.
+  UnitUpdateParams.CustomFields:
+    CustomFieldId: ""
+  UnitBulkUpdateParams.Data.CustomFields:
+    CustomFieldId: ""
+  UnitListFilterFields:
+    Id: Only the units with these IDs.
+    PropertyId: Only units in these properties.
+    UnitGroupId: Only units in these unit groups.
+    LeasingType: Only units with this leasing type.
+  UnitUpdateResponse:
+    Id: ID of the updated unit.
+  UnitBulkCreateParams.Data:
+    PropertyId: Property the new unit belongs to.
+    ReferenceId: Your own ID for this row. AppFolio returns it with the created unit, so you can match results to inputs.
+  UnitBulkCreateResponse:
+    data: Results for the submitted units.
+  UnitBulkCreateResponse.Data:
+    UnitId: ID of the created unit.
+    ReferenceId: Your own ID for this row, as sent in the request.
+  UnitBulkUpdateParams.Data:
+    Id: ID of the unit to update.
+  UnitAttachment:
+    Name: Name of the attachment.
+  UnitAttachmentListFilterFields:
+    UnitId: Only attachments of this unit.
+  UnitAttachmentCreateResponse:
+    Id: ID of the created attachment.
+  UnitNote:
+    EntityId: ID of the unit the note belongs to.
+  UnitNoteListFilterFields:
+    UnitId: Only notes on this unit.
+  UnitNoteCreateResponse:
+    Id: ID of the created note.
+  UnitNoteUpdateResponse:
+    Id: ID of the updated note.
+  UnitPhoto:
+    UnitTypeId: ""
+  UnitPhotoListFilterFields:
+    UnitId: Only photos of these units.
+  UnitPhotoCreateResponse:
+    Id: ID of the created photo.
+  UnitPhotoUpdateResponse:
+    Id: ID of the updated photo.
+  UnitPhotoUpdateParams:
+    Position: New place for the photo in the unit's photo display order.
+  UnitPricingMatrixPutResponse:
+    Id: ""
+  UnitPricingMatrixBulkPutResponse:
+    data: Results for the submitted units.
+  UnitPricingMatrixBulkPutParams.Data:
+    UnitId: Unit whose pricing matrix is set.
+  UnitPricingMatrixBulkPutAsyncParams.Data:
+    UnitId: Unit whose pricing matrix is set.

@@ -1,0 +1,32 @@
+overlay: 1.0.0
+info:
+  title: OAuth 2.0 client credentials as the primary scheme
+  version: 2026-12-09
+actions:
+  - target: $.components.securitySchemes
+    description: OAuth 2.0 (client-credentials grant) is the scheme the spec's introduction recommends; Basic is deprecated.
+    update:
+      oauth2:
+        type: oauth2
+        description: "OAuth 2.0, client-credentials grant: exchange the client ID and secret at the token URL for a bearer token, then send it with the developer-ID and database-ID headers."
+        flows:
+          clientCredentials:
+            tokenUrl: https://api.appfolio.com/oauth/token
+            scopes: {}
+  - target: $.components.securitySchemes.basic_auth
+    description: Basic Auth is deprecated and stops working on 2027-03-01 (spec info.description).
+    update:
+      x-sdk-deprecated: true
+      x-sdk-sunset: 2027-03-01
+      description: "Deprecated. `Authorization: Basic base64(clientId:clientSecret)` plus `X-AppFolio-Developer-ID`. Stops working on 2027-03-01. Never send `X-AppFolio-Database-ID` with Basic credentials."
+  - target: $
+    description: Prefer OAuth; Basic remains accepted until its sunset.
+    update:
+      security:
+        - oauth2: []
+        - basic_auth: []
+      x-sdk-headers:
+        - name: X-AppFolio-Developer-ID
+          when: always
+        - name: X-AppFolio-Database-ID
+          when: oauth

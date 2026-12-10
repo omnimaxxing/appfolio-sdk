@@ -1,0 +1,41 @@
+operations:
+  getOwnerGroups:
+    summary: List owner groups
+  createOwnerGroup:
+    summary: Add a new owner group
+  updateOwnerGroup:
+    summary: Update an owner group
+    params:
+      id: The owner group to change, by ID.
+fields:
+  Current: Whether this owner group is currently in effect.
+  FiscalYearEnd: ""
+  Owners: The owners in the group, each with an ownership share.
+  OwnerPacketBasis: Accounting basis the group's owner packet is prepared on.
+  PaymentType: How payments to the group's owners are calculated.
+  PaymentAmount: Payment amount used when `PaymentType` is `Flat`.
+  PropertyId: ID of the property this owner group belongs to.
+  StartDate: Date the group's ownership begins.
+  ReserveFunds: Reserve amount kept for the group's property.
+  ContractExpiration: Date this owner's contract expires.
+  PercentOwned: This owner's ownership share, as a percentage.
+  CountryCode: Country code of the address.
+  CustomFields: Custom field values set on this owner.
+  Link: ""
+  MaintenanceNotes: Free-text maintenance notes kept on the owner.
+  Name: Name of the custom field.
+  Type: Data type of the custom field.
+  Value: The value this owner has for the custom field.
+  OptionId: ID of the selected option, for choice-type custom fields.
+  OptionValue: ""
+types:
+  OwnerGroup.Owner:
+    Id: ID of the owner.
+  OwnerGroupCreateParams:
+    PropertyId: ID of the property the new owner group is set up for.
+  OwnerGroupListFilterFields:
+    Current: Only owner groups that are current (or, if false, those that are not).
+    PropertyId: Only owner groups of these properties.
+    Id: Only owner groups with these IDs.
+  OwnerGroup.Owner.CustomFields:
+    CustomFieldId: "One custom field: its name, type and value."

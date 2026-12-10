@@ -1,0 +1,139 @@
+operations:
+  getWorkOrders:
+    summary: List work orders
+  createWorkOrder:
+    summary: Create a work order
+    description: Needs `JobDescription` and exactly one of `PropertyId`, `UnitId`, `OccupancyId`, `InspectionId` or `ServiceRequestId`.
+  updateWorkOrder:
+    summary: Change a work order
+  getWorkOrdersNotes:
+    summary: List work order notes
+  createWorkOrderNote:
+    summary: Write a note on a work order
+  updateWorkOrderNote:
+    summary: Edit a work order note
+  listWorkOrderAttachments:
+    summary: List work order attachments
+  createWorkOrderAttachment:
+    summary: Add a file to a work order
+    description: Sent as multipart form data with the binary file in a part named `File`.
+  deleteWorkOrderAttachment:
+    summary: Delete a work order attachment
+fields:
+  AssignedUsers: Users assigned to the work order.
+  BillIds: IDs of the bills linked to this work order.
+  CanceledOn: Date the work order was canceled.
+  CancellationReason: ""
+  CancellationRequested: Whether canceling this work order has been requested.
+  CompletedOn: Day the work order was marked completed.
+  WorkCompletedOn: Date the work itself was finished.
+  CustomFields: Values of the custom fields defined for work orders.
+  Description: ""
+  JobDescription: Statement of the work to do.
+  EntryInstructions: How to get into the unit or property for the visit.
+  Estimates: Vendor estimates (quotes) for the work.
+  WorkOrderIssue: The issue this work order was opened for.
+  InspectionId: ID of the inspection this work order is tied to.
+  ServiceRequestId: ""
+  RequestingTenantId: ID of the tenant who asked for the work.
+  InventoryDetails: Inventory items used on the work order.
+  InventoryId: ID of the inventory item that was used.
+  LaborItems: Labor entries logged on the work order.
+  BillableItems: Charges to bill on the work order.
+  PurchaseOrderIds: IDs of the purchase orders linked to this work order.
+  ManagementCompanyAsVendor: Whether the management company itself is the vendor, rather than an outside vendor.
+  PermissionToEnter: Whether permission to enter the unit has been granted; `'n/a'` when it does not apply.
+  PreferredTimes: Time windows the tenant prefers for the visit.
+  StartAt: Start of the window, in UTC.
+  EndAt: End of the window, in UTC.
+  Priority: How urgent the work order is.
+  Recurring: Whether this is a recurring work order.
+  ScheduledStart: When the scheduled work starts, in UTC.
+  ScheduledEnd: When the scheduled work ends, in UTC.
+  SmartMaintenanceIntake: ""
+  SmartMaintenanceUrgency: Urgency level recorded for a Smart Maintenance intake.
+  Status: Older status field with fewer values than `WorkOrderStatus`. Deprecated; use `WorkOrderStatus`.
+  WorkOrderStatus: Where the work order stands in its life cycle.
+  TenantAvailability: When the tenant can be visited. `preferred_times` refers to `PreferredTimes`.
+  Type: What kind of work order this is.
+  TenantRemarks: Comments from the tenant about the request.
+  UnitTurnCategory: Category of the work, for unit turn work orders.
+  VendorId: ID of the vendor doing the work.
+  VendorInstructions: Instructions for the vendor doing the work.
+  VendorTrade: Trade of the vendor for this job, such as plumbing.
+  VendorPortalLink: Link to this work order in the vendor portal.
+  WithholdApprovedEstimateAmount: ""
+  WorkOrderNumber: The work order's readable number (the ID is a UUID).
+  Link: Link to this work order in AppFolio.
+  Date: Day the labor was done.
+  StartTime: When the labor started, in UTC.
+  EndTime: When the labor ended, in UTC.
+  HoursWorked: Hours actually worked.
+  HoursBillable: Hours counted as billable.
+  UserId: ID of the user who did the labor.
+  Quantity: Number of units.
+  Rate: Rate per unit.
+  Amount: Estimated cost of the work.
+  InternalNotes: Notes kept for staff.
+  EstimateRequestedDate: Date the estimate was requested.
+  EstimateReceivedDate: Date the estimate was received.
+  OptionId: ID of the selected option.
+  OptionValue: Text of the selected option.
+  Value: The value stored for this custom field.
+types:
+  WorkOrder.AssignedUser:
+    Id: ID of the user.
+    Name: Full name of the user.
+  WorkOrderCreateParams.Fields:
+    JobDescription: Statement of the work to do. Must be set on every new work order.
+    AssignedUsers: Users to assign. They need a suitable AppFolio role, such as Maintenance Tech.
+  WorkOrderUpdateParams:
+    AssignedUsers: Users to assign. They need a suitable AppFolio role, such as Maintenance Tech.
+  WorkOrder.CustomFields:
+    CustomFieldId: ""
+  WorkOrderUpdateParams.CustomFields:
+    CustomFieldId: ""
+  WorkOrder.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+    Type: Data type of the custom field.
+  WorkOrder.CustomFields.CustomFieldId.Value:
+    OptionId: ID of the selected option, for choice fields.
+    OptionValue: Text of the selected option, for choice fields.
+  WorkOrder.Estimate:
+    VendorId: ID of the vendor who gave the estimate.
+    Status: Approval state of the estimate.
+  WorkOrderCreateParams.Fields.Estimate:
+    VendorId: ID of the vendor who gave the estimate.
+    Status: Approval state of the estimate.
+  WorkOrderUpdateParams.Estimate:
+    VendorId: ID of the vendor who gave the estimate.
+    Status: Approval state of the estimate.
+  WorkOrder.LaborItem:
+    Description: ""
+  WorkOrderCreateParams.Fields.LaborItem:
+    Description: ""
+  WorkOrderUpdateParams.LaborItem:
+    Description: ""
+  WorkOrderCreateParams.Fields.BillableItem:
+    Description: ""
+  WorkOrderUpdateParams.BillableItem:
+    Description: ""
+  WorkOrderListFilterFields:
+    Id: Only work orders with these IDs.
+    PropertyId: Only work orders at these properties.
+    UnitId: Only work orders for these units.
+    VendorId: Only work orders assigned to these vendors.
+    CreatedAtTo: Only work orders created up to this moment, in UTC.
+    ManagementCompanyAsVendor: ""
+    Status: Only work orders with this status. Deprecated; use `WorkOrderStatus`.
+    WorkOrderStatus: Only work orders with this status.
+  WorkOrderAttachmentListFilterFields:
+    WorkOrderId: Only attachments on this work order.
+  WorkOrderNoteListFilterFields:
+    WorkOrderId: Only notes on this work order.
+  WorkOrderAttachment:
+    Name: Name of the attachment.
+    WorkOrderId: ID of the work order the attachment is on. Deprecated.
+  WorkOrderNote:
+    EntityId: ID of the work order this note is on.
+    NoteId: Deprecated.

@@ -1,0 +1,10 @@
+operations:
+  getPropertyGroups:
+    summary: List property groups
+  updatePropertyGroup:
+    summary: Edit a property group
+
+fields:
+  Name: Name of the property group.
+  Type: Deprecated. Whether this record is a property group or a portfolio.
+  PropertyIds: IDs of the properties in this group.

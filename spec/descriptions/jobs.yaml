@@ -1,0 +1,15 @@
+operations:
+  getjobs:
+    summary: Get status and results of async jobs
+    description: Needs the Id filter. Results are kept for 7 days; after that, or for an unknown ID, data comes back empty.
+fields:
+  Status: Where the job is in its life cycle; only `finished` and `failed` are final.
+  Result: Outcome of each processed row. Empty on a `failed` job.
+  ResourceId: ID of the record this row created or updated.
+  errors: Messages explaining why this row was not saved.
+  ErrorMessage: Error message for the job as a whole, as opposed to the per-row `errors`.
+types:
+  JobRecord:
+    Id: ID of the job, the JobId that the async request returned.
+  JobRecordListFilterFields:
+    Id: Only the jobs with these IDs; several IDs allowed.

@@ -1,0 +1,18 @@
+operations:
+  getPayables:
+    summary: List payables
+fields:
+  TotalAmount: Total amount of the payable.
+  CheckNumber: Check number; free text, not a UUID.
+  LineItems: The lines of the payable; each can name a bill and a property.
+  Amount: Amount of this line.
+  BillId: ID of the bill this line relates to.
+  Description: Free-text description of this line.
+  PayerAddress: Address of the payer on this line.
+  CountryCode: Country code of the payer's address.
+  PropertyName: Name of the property for this line.
+types:
+  Payable.LineItem:
+    Id: ID of this line.
+  PayableListFilterFields:
+    CreatedAt: Only payables created since this moment (UTC).

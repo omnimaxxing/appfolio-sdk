@@ -1,0 +1,129 @@
+operations:
+  getCommunityAssociations:
+    summary: List community associations
+  getCaBankBalances:
+    summary: List association bank account balances
+  getCaBoardMembers:
+    summary: List association board members
+  getCaHomeownerLedgers:
+    summary: List homeowner ledgers
+  getCaHomeowners:
+    summary: List homeowners
+  getCaRenters:
+    summary: List renters
+  getCaRules:
+    summary: List association rules
+  getCaUnits:
+    summary: List association units
+  getCaViolations:
+    summary: List rule violations
+  createCaViolation:
+    summary: Create a rule violation
+  updateCaViolation:
+    summary: Update a rule violation
+    params:
+      violationId: ID of the violation to update.
+  createCaViolationAttachment:
+    summary: Attach a file to a rule violation
+    params:
+      violationId: ID of the violation to attach the file to.
+fields:
+  AssociationId: ID of the community association.
+  OccupancyId: ID of the occupancy, the record linking a homeowner to a unit.
+  Email: Deprecated single email address; use `Emails`.
+  PhoneNumber: Deprecated single phone number; use `PhoneNumbers`.
+  Emails: Email addresses on file for this person.
+  PhoneNumbers: Phone numbers on file for this person.
+  MiddleName: ""
+  AdditionalDetails: Extra detail about the phone number.
+  Label: Kind of phone number.
+  Number: ""
+  CustomFields: Custom field values set on this record.
+  CustomFieldId: One custom field's name, type and value.
+  Type: Data type of the custom field.
+  Value: The custom field's value.
+  OptionId: ID of the option this value refers to.
+  OptionValue: Value of that option.
+  BankAccountName: Name of the bank account.
+  BankAccountNumber: ""
+  BankAccountType: Kind of bank account, such as checking or savings.
+  Balance: Account balance as of `BalanceAsOf`.
+  BalanceAsOf: Date the balance applies to.
+  GlAccountIds: IDs of the general ledger accounts linked to this bank account.
+  Reserve: Whether this is a reserve account.
+  BoardMemberships: Board positions this person holds or has held, with their dates.
+  Role: Board position held, such as president or treasurer.
+  StartDate: Start date of this board membership.
+  EndDate: End date of this board membership.
+  Ledger: Transaction lines on this occupancy's ledger.
+  LineItemId: ID of this ledger line.
+  TransactionType: Kind of transaction this ledger line comes from.
+  Date: Date of the transaction.
+  Payment: Payment amount on this line, as a decimal string.
+  Charge: Charge amount on this line, as a decimal string.
+  TransactionId: ID of the transaction this line belongs to.
+  ChargeId: ID of the charge this line is linked to.
+  ReversalStatus: Whether and why this transaction was reversed.
+  ReverserTransactionId: Transaction that undid this one.
+  MailingAddress: Mailing addresses for the homeowner.
+  CountryCode: Country code of the mailing address.
+  InCollections: Whether the homeowner is flagged as in collections.
+  Link: ""
+  LeaseStartDate: When the renter's lease starts.
+  LeaseEndDate: When the renter's lease ends.
+  RuleName: Name of the association rule.
+  RuleDescription: Text describing the rule.
+  CurrentOccupancyId: ID of the unit's current occupancy.
+  RenterOccupied: Whether a renter, rather than the owner, occupies the unit.
+  Description: Details of the violation.
+  InspectionDate: Date of the inspection that found the violation.
+  MarkedForEscalation: Whether the violation is flagged for escalation.
+  ViolatedRuleId: ID of the rule that was violated.
+types:
+  CommunityAssociation:
+    Name: Name of the community association.
+  CommunityAssociationUnit:
+    Name: Name used to identify the unit within its association.
+  CommunityAssociation.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+  CommunityAssociationUnit.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+  CommunityAssociationListFilterFields:
+    Id: Only the community associations with these IDs.
+  CommunityAssociationBankBalanceListFilterFields:
+    AssociationId: Only bank balances for these community associations.
+  CommunityAssociationBoardMemberListFilterFields:
+    AssociationId: Only board members of these community associations.
+  CommunityAssociationHomeownerLedgerListFilterFields:
+    AssociationId: Community association whose homeowner ledgers to return.
+    DateFrom: Start of the date range for ledger lines.
+    DateTo: End of the date range for ledger lines.
+    OccupancyId: Only ledgers for these occupancies.
+  CommunityAssociationHomeowner:
+    Status: Occupancy status of this homeowner; the `Status` list filter shows the known values.
+  CommunityAssociationHomeownerListFilterFields:
+    Id: Only the homeowners with these IDs.
+    AssociationId: Only homeowners in these community associations.
+    Status: Only homeowners with these occupancy statuses.
+  CommunityAssociationRenterListFilterFields:
+    Id: Only the renters with these IDs.
+    AssociationId: Only renters in these community associations.
+  CommunityAssociationRuleListFilterFields:
+    AssociationId: Only rules of these community associations.
+  CommunityAssociationUnitListFilterFields:
+    AssociationId: Community association whose units to return.
+  CommunityAssociationViolation:
+    CreatedAt: When this violation record was created.
+    OccupancyId: ID of the occupancy linked to the violation.
+    Status: Where the violation stands in its resolution.
+    UnitId: ID of the unit the violation applies to.
+  CommunityAssociationViolationListFilterFields:
+    AssociationId: Only violations in these community associations.
+    InspectionDateFrom: Start of the inspection-date range to return.
+    InspectionDateTo: End of the inspection-date range to return.
+  CommunityAssociationViolationCreateParams:
+    Status: Where the violation stands in its resolution.
+    UnitId: Unit the violation applies to.
+  CommunityAssociationViolationUpdateParams:
+    Status: Where the violation stands in its resolution.
+    UnitId: Unit the violation applies to.

@@ -1,0 +1,691 @@
+overlay: 1.0.0
+info:
+  title: Required filter groups, multi-value filters, enums from prose
+  version: 2026-12-09
+actions:
+  - target: $.paths['/bank_accounts'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/bank_accounts'].get.parameters[?(@.name=='filters')].schema.properties.AccountType
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/bills'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/bills'].get.parameters[?(@.name=='filters')].schema.properties.ApprovalStatus
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum:
+        - All
+        - Pending Approval
+        - Approved
+  - target: $.paths['/bills'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/bills/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - BillId
+        - - CreatedAtFrom
+  - target: $.paths['/ca/bank_balances'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - AssociationId
+  - target: $.paths['/ca/bank_balances'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/board_members'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - AssociationId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/board_members'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/homeowners'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/homeowners'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/homeowners'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/homeowner_ledgers'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - AssociationId
+          - DateFrom
+          - DateTo
+  - target: $.paths['/ca/homeowner_ledgers'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/renters'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - AssociationId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/renters'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/renters'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/jobs'].get
+    description: The spec's introduction makes filters[Id] required on GET /jobs (several IDs, comma-separated).
+    update:
+      x-sdk-required-filters:
+        - - Id
+  - target: $.paths['/ca/rules'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/rules'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/units'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/violations'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/violations'].get.parameters[?(@.name=='filters')].schema.properties.AssociationId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/charges'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - PropertyId
+  - target: $.paths['/charges'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/ca/associations'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/ca/associations'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/corporate_entities'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - Ids
+        - - LastUpdatedAtFrom
+  - target: $.paths['/corporate_entities'].get.parameters[?(@.name=='filters')].schema.properties.Ids
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/corporate_entities/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - CorporateEntityId
+        - - CreatedAtFrom
+  - target: $.paths['/custom_fields'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/delinquent_charges'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/gl_accounts'].get.parameters[?(@.name=='filters')].schema.properties.AvailableTo
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum:
+        - Property
+        - Corporate
+        - PropertyAndCorporate
+  - target: $.paths['/gl_accounts'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/gl_details'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - DateFrom
+          - DateTo
+  - target: $.paths['/gl_details'].get.parameters[?(@.name=='filters')].schema.properties.AccountingBasis
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum:
+        - Accrual
+        - Cash
+  - target: $.paths['/gl_details'].get.parameters[?(@.name=='filters')].schema.properties.GlAccountId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/gl_details'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/inventories'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/inventories'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/inventory_locations'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/inventory_locations'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/jobs'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/journal_entries'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/journal_entries'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/journal_entries'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/late_fee_policies'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/late_fee_policies'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/late_fee_policies'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/late_fee_policies'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/leads'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/leads'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/leads'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/leads/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - GuestCardId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/leases'].get.parameters[?(@.name=='filters')].schema.properties.LeaseId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/leases/renewal_pricings'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LeaseId
+  - target: $.paths['/leases/renewal_pricings'].get.parameters[?(@.name=='filters')].schema.properties.LeaseId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/listings'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/listings'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/occupancies/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - OccupancyId
+        - - CreatedAtFrom
+  - target: $.paths['/occupancies/documents'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - OccupancyId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/occupancies/documents'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/owners'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/owners'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/owners/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - OwnerId
+        - - CreatedAtFrom
+  - target: $.paths['/owners/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - OwnerId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/owner_groups'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/owner_groups'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/owner_groups'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/portfolios'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/portfolios'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/properties'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/properties'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/properties'].get.parameters[?(@.name=='filters')].schema.properties.PropertyType
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/properties/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - PropertyId
+        - - CreatedAtFrom
+  - target: $.paths['/properties/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - PropertyId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/properties/marketing_photos'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - PropertyId
+  - target: $.paths['/properties/marketing_photos'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/properties/photos'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - PropertyId
+  - target: $.paths['/properties/photos'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/property_groups'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/property_groups'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/purchase_orders'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/purchase_orders'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/recurring_charges'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - OccupancyId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/recurring_charges'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - PropertyId
+        - - UnitId
+        - - GroupId
+        - - LeadId
+        - - ScreeningId
+        - - SubmittedAtFrom
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.UnitId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.GroupId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.LeadId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications'].get.parameters[?(@.name=='filters')].schema.properties.ScreeningId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/rental_applications/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - RentalApplicationId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/showings'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/showings'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/tenants'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants'].get.parameters[?(@.name=='filters')].schema.properties.Status
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants'].get.parameters[?(@.name=='filters')].schema.properties.UnitId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/tenants/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - TenantId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/tenant_ledgers'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - PropertyId
+          - DateFrom
+          - DateTo
+  - target: $.paths['/tenant_ledgers'].get.parameters[?(@.name=='filters')].schema.properties.OccupancyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/units'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/units'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/units'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/units'].get.parameters[?(@.name=='filters')].schema.properties.UnitGroupId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/units/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - UnitId
+        - - CreatedAtFrom
+  - target: $.paths['/units/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - UnitId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/units/photos'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - UnitId
+  - target: $.paths['/units/photos'].get.parameters[?(@.name=='filters')].schema.properties.UnitId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/unit_types'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/unit_types'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/unit_types/photos'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - UnitTypeId
+  - target: $.paths['/unit_types/photos'].get.parameters[?(@.name=='filters')].schema.properties.UnitTypeId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/unit_types/marketing_photos'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - UnitTypeId
+  - target: $.paths['/unit_types/marketing_photos'].get.parameters[?(@.name=='filters')].schema.properties.UnitTypeId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/unit_types/marketing_photos'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/users'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - LastUpdatedAtFrom
+  - target: $.paths['/users'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/users'].get.parameters[?(@.name=='filters')].schema.properties.Email
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/vendors'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/vendors'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/vendors/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - VendorId
+        - - LastUpdatedAtFrom
+  - target: $.paths['/work_orders'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - Id
+        - - LastUpdatedAtFrom
+  - target: $.paths['/work_orders'].get.parameters[?(@.name=='filters')].schema.properties.Id
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/work_orders'].get.parameters[?(@.name=='filters')].schema.properties.PropertyId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/work_orders'].get.parameters[?(@.name=='filters')].schema.properties.UnitId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/work_orders'].get.parameters[?(@.name=='filters')].schema.properties.VendorId
+    description: Description says multiple values are comma-separated.
+    update:
+      x-sdk-multi: true
+  - target: $.paths['/work_orders/attachments'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - WorkOrderId
+        - - CreatedAtFrom
+  - target: $.paths['/work_orders/notes'].get
+    description: Required filter groups, as the endpoint's filter documentation lists them.
+    update:
+      x-sdk-required-filters:
+        - - WorkOrderId
+        - - LastUpdatedAtFrom
+  # --- Hand-reviewed additions (prose the draft regexes don't parse) ---
+  - target: $.paths['/ca/homeowners'].get.parameters[?(@.name=='filters')].schema.properties.Status
+    description: The CAHomeowner.Status documentation allows several comma-separated values.
+    update:
+      x-sdk-multi: true
+  - target: $.components.schemas['CAHomeowner.Status']
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum: [Current, Past, Future, Notice, Foreclosure]
+  - target: $.paths['/properties'].get.parameters[?(@.name=='filters')].schema.properties.PropertyType
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum:
+        [
+          Commercial,
+          Manufactured-Housing,
+          Mixed-Use,
+          Multi-Family,
+          Self-Storage,
+          Single-Family,
+          Student-Housing,
+          Vacation,
+        ]
+  - target: $.paths['/late_fee_policies'].get.parameters[?(@.name=='filters')].schema.properties.PartyType
+    description: Enum values, as the field documentation lists them.
+    update:
+      enum: [Occupancy, Property]
+  - target: $.components.schemas.Job.properties.Status
+    description: 'Enum from the "Status Options" table in the description: new, pending, running, finished, failed.'
+    update:
+      enum: [new, pending, running, finished, failed]

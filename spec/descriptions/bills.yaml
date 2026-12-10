@@ -1,0 +1,90 @@
+operations:
+  getBills:
+    summary: List bills
+    description: Payments don't change a bill's `LastUpdatedAt`, so re-fetch open bills by `Id` to see new payment status.
+  createBill:
+    summary: Enter a new bill
+    description: Returns the new bill's `Id` and the bill number AppFolio assigned.
+  updateBill:
+    summary: Change an existing bill
+  bulkCreateBill:
+    summary: Create several bills (deprecated)
+    description: AppFolio deprecated this endpoint. Use `bulkCreateBillAsync` instead.
+  bulkCreateBillAsync:
+    summary: Create several bills in one job
+    description: Runs as an async job. Keep the job ID, since AppFolio deletes job results after 7 days.
+  createBillAttachment:
+    summary: Attach a file to a bill
+  listBillAttachments:
+    summary: List bill attachments
+    description: Developer Space grants this scope as create-only, so with that credential the call answers 403.
+fields:
+  AccountNumber: ""
+  ApprovalStatus: Where the bill is in the approval process; null where bill approvals aren't used.
+  Balance: Amount of the bill still unpaid. Payments don't change `LastUpdatedAt`.
+  CashAccountId: Cash account the bill is paid out of, by ID. Accepted at creation, not on update.
+  CheckMemo: Memo printed on the check that pays the bill.
+  Description: What the charge on this line is for.
+  DueDate: Date payment of the bill is due.
+  InvoiceDate: ""
+  LastUpdatedAt: When this bill last changed, in UTC. Payments don't change it.
+  LineItems: The charges that make up the bill, one entry per line.
+  ManagementCompanyAsPayee: Whether the bill's payee is the management company itself rather than a vendor.
+  PaidStatus: Payment status of the bill. Payment changes don't update `LastUpdatedAt`.
+  TotalAmount: Total amount of the bill.
+  VendorId: ID of the vendor on the bill.
+  WorkOrderId: ID of the work order the bill is for.
+  PurchaseOrderId: ID of the purchase order the bill is for.
+  CreateCorporateCharges: ""
+  PostingDate: Date the bill is posted to the ledger.
+  PropertyId: ID of the property the bill is charged to.
+  UnitId: ID of the unit the line item is charged to.
+  Reference: Reference text recorded on the bill.
+  Remarks: Free-text remarks about the bill.
+  AttachmentURL: URL of a file to attach to the new bill (create only).
+  PaymentDate: ""
+  PaymentReference: ""
+  Amount: Amount of the line item.
+  GlAccountId: ID of the general ledger account the line item is posted to.
+  ServiceFrom: Start of the service period this line covers.
+  ServiceTo: End of the service period this line covers.
+  errors: Errors AppFolio reported for this row.
+  attribute: Name of the field the error is about.
+  message: What went wrong.
+  Name: ""
+  BillId: Only attachments on this bill.
+types:
+  Bill:
+    Description: ""
+  BillListFilterFields:
+    ApprovalStatus: Narrow the list by approval state; `All` includes bills in every state.
+    Id: Only the bill with this ID, or any of these IDs.
+    IncludeHidden: Also return bills on hidden properties, which are left out by default.
+    ManagementCompanyAsPayee: ""
+  BillUpdateParams:
+    LineItems: Line items to change. Items with an `Id` update that line in place; items without one replace all line items.
+  Bill.LineItem:
+    PropertyId: ID of the property the line item is charged to.
+  BillCreateParams.LineItem:
+    PropertyId: ID of the property the line item is charged to.
+  BillUpdateParams.LineItem:
+    Id: Existing line item this entry modifies.
+    PropertyId: ID of the property the line item is charged to.
+  BillBulkCreateParams.Data.LineItem:
+    PropertyId: ID of the property the line item is charged to.
+  BillBulkCreateAsyncParams.Data.LineItem:
+    PropertyId: ID of the property the line item is charged to.
+  BillCreateResponse:
+    Id: ID of the new bill.
+  BillUpdateResponse:
+    Id: ID of the updated bill.
+  BillBulkCreateResponse:
+    data: One result per submitted bill.
+  BillBulkCreateResponse.Data:
+    data: The saved bill; present when the row succeeded.
+  BillBulkCreateResponse.Data.Data:
+    Id: ID of the created bill.
+  BillAttachment:
+    EntityId: ID of the bill the attachment belongs to.
+  BillAttachmentCreateResponse:
+    Id: ID of the new attachment.

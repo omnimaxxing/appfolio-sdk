@@ -1,0 +1,9 @@
+operations:
+  bulkCreateCorporateGlAccounts:
+    summary: Create several corporate GL accounts
+fields:
+  Name: Name of the GL account.
+  Number: The account's number in the chart of accounts.
+  Type: Account type in the chart of accounts.
+  OffsetAccountId: ""
+  ParentGlAccountId: ID of the parent GL account, when this account sits under another one.

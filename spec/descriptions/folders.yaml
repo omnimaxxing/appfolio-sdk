@@ -1,0 +1,18 @@
+operations:
+  getfolders:
+    summary: List attachment folders
+  bulkCreateFolders:
+    summary: Create several attachment folders
+
+fields:
+  FolderName: Name of the folder.
+  EntityType: Type of record the folder belongs to.
+
+types:
+  Folder:
+    EntityId: ID of the record the folder belongs to.
+  FolderListFilters:
+    EntityType: Only folders that belong to this type of record.
+    EntityId: Only folders that belong to the record with this ID.
+  FolderBulkCreateParams.Data:
+    EntityId: ID of the record the new folder belongs to.

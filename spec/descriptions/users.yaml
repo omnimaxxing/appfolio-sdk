@@ -1,0 +1,9 @@
+operations:
+  getUsers:
+    summary: List users
+fields:
+  UserRole: ""
+types:
+  UserListFilterFields:
+    Email: Only the users with these email addresses.
+    PropertyId: ""

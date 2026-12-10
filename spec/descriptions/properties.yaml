@@ -1,0 +1,118 @@
+operations:
+  getProperties:
+    summary: List properties
+    description: Hidden (archived) properties are left out unless you set `IncludeHidden`.
+  updateProperty:
+    summary: Edit a property
+  bulkCreateProperties:
+    summary: Create several properties
+    description: Each row needs a name, address, property type, and operating and escrow bank accounts.
+  bulkUpdateAmenityPricings:
+    summary: Change amenity pricing in bulk
+  listPropertyAttachments:
+    summary: List property attachments
+  createPropertyAttachment:
+    summary: Upload a file attached to a property
+  getPropertiesMarketingPhotos:
+    summary: List property marketing photos
+  createPropertyMarketingPhoto:
+    summary: Upload a property marketing photo
+  updatePropertyMarketingPhoto:
+    summary: Reorder a property marketing photo
+    description: Only the photo's position can be changed.
+  deletePropertyMarketingPhoto:
+    summary: Delete a property marketing photo
+  getPropertiesNotes:
+    summary: List property notes
+  createpropertyNote:
+    summary: Create a property note
+  updatepropertyNote:
+    summary: Edit a property note
+  getPropertiesPhotos:
+    summary: List property photos
+    description: From 2026-12-19 corporate entity photos are no longer returned; use `corporateEntities.attachments`.
+  createPropertyPhoto:
+    summary: Upload a property photo
+    description: From 2026-12-19 corporate entity photos are rejected here; use `corporateEntities.attachments`.
+  updatepropertyPhoto:
+    summary: Reorder a property photo
+    description: Only the photo's position can be changed.
+  deletePropertyPhoto:
+    summary: Delete a property photo
+fields:
+  Name: Name of the property.
+  AdminFee: ""
+  Amenities: Names of the amenities the property offers.
+  CatsAllowed: Whether cats are allowed at the property.
+  DogsAllowed: Whether dogs are allowed at the property, and which sizes.
+  Class: Quality grade of the property, from A+ down to C-.
+  CurrentManagementFeePolicy: The management fee policy now in effect for the property.
+  LeaseFeePolicy: How the fee for leasing a unit at the property is calculated.
+  FeeType: Whether the fee is a percentage or a flat amount.
+  FlatAmount: Fee amount when the fee type is Flat, as a decimal string.
+  Percentage: Fee percentage when the fee type is Percent, as a decimal string.
+  Minimum: Smallest fee charged, as a decimal string.
+  Maximum: Largest fee charged, as a decimal string.
+  StartDate: Date this fee policy takes effect.
+  WaiveWhenVacant: Whether the fee is waived while the property is vacant.
+  InsuranceExpiration: Date the property's insurance coverage expires.
+  InsurancePolicies: Insurance policies recorded for the property.
+  PolicyNumber: Policy number.
+  PolicyType: Kind of coverage the policy provides.
+  Provider: Insurance company that issued the policy.
+  ExpirationDate: Date the policy expires.
+  MaintenanceLimit: Spending limit for maintenance work at the property, as a decimal string.
+  MaintenanceNotes: Free-text maintenance notes for the property.
+  ManagementStartDate: When management of the property started.
+  ManagementEndDate: When management of the property ended, if it has.
+  ManagementEndReason: Why management of the property ended.
+  NsfFee: Fee this property charges for a returned (NSF) payment.
+  SiteManager: The property's on-site manager.
+  Salutation: Honorific placed before the site manager's name.
+  UnitEntryPreAuthorized: ""
+  YearBuilt: Year the property was built.
+  CustomFields: Custom field values set on the property.
+  Type: Data type of the custom field's values.
+  Value: The value held by the custom field.
+  OptionId: ID of the selected option, for choice-type custom fields.
+  OptionValue: Text of the selected option, for choice-type custom fields.
+  HasHomeWarrantyCoverage: Whether a home warranty is in place for the property.
+  HomeWarrantyInfo: Home warranty details for the property.
+  Expiration: Date the home warranty expires.
+  ContactNumber: Phone number to reach about the home warranty.
+  Link: ""
+  PortfolioId: ID of the portfolio the property belongs to.
+  PropertyGroupIds: IDs of the property groups the property belongs to.
+  PropertyType: Kind of property, such as commercial or single-family.
+  PostedToInternet: ""
+  PostedToWebsite: ""
+  TenantPortalLink: URL of the tenant portal for the property.
+  ExpensesCashBankAccountId: ID of the bank account used as the property's expenses cash account.
+  OperatingCashBankAccountId: ID of the bank account used as the property's operating cash account.
+  EscrowCashBankAccountId: ID of the bank account used as the property's escrow cash account.
+  AdditionalCashAccounts: Further cash accounts to link to the property, each a bank account and a GL account.
+  AmenityPricings: ""
+  Price: Price of the amenity.
+  Position: Where the photo sits in the property's photo order.
+  MarketingCategory: ""
+types:
+  PropertyListFilterFields:
+    PropertyType: Only properties of this type; pass an array to match several.
+  Property.InsurancePolicy:
+    StartDate: Date the policy starts.
+  Property.CustomFields:
+    CustomFieldId: A custom field's name, type and value.
+  PropertyUpdateParams.CustomFields:
+    CustomFieldId: ""
+  Property.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+  PropertyAmenityPricingBulkPutParams.Data.AmenityPricing:
+    Name: Name of the amenity.
+  PropertyAttachment:
+    Name: Name of the attachment.
+  PropertyMarketingPhoto:
+    Position: Position of the photo among the property's marketing photos.
+  PropertyMarketingPhotoUpdateParams:
+    Position: Position of the photo among the property's marketing photos.
+  PropertyBulkCreateParams.Data:
+    CurrentManagementFeePolicy: ""

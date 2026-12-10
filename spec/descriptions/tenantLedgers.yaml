@@ -1,0 +1,24 @@
+operations:
+  getTenantLedgers:
+    summary: List tenant ledgers
+    description: Each result is one occupancy with its ledger lines.
+fields:
+  OccupancyId: ID of the occupancy the ledger belongs to.
+  Ledger: Ledger lines for the occupancy.
+  LineItemId: ID of this ledger line.
+  TransactionType: Kind of transaction behind this line.
+  Date: Date of the ledger line.
+  Payment: Payment amount on this line.
+  Charge: Charge amount on this line.
+  TransactionId: ID of the transaction this line belongs to.
+  ChargeId: ID of the charge this line relates to.
+  ReversalStatus: Whether and how this line was reversed.
+  ReverserTransactionId: The reversing transaction's ID.
+  GlAccountId: ID of the general ledger account for this line.
+  ExcludeSubsidies: Leave out subsidy entries; they are included by default.
+  DateFrom: Start of the date range for ledger lines.
+  DateTo: End of the date range for ledger lines.
+types:
+  TenantLedgerListFilterFields:
+    PropertyId: Only ledgers for this property.
+    OccupancyId: Only ledgers for these occupancies.

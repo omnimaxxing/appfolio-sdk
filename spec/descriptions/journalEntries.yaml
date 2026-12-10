@@ -1,0 +1,39 @@
+operations:
+  getJournalEntries:
+    summary: List journal entries
+  createJournalEntry:
+    summary: Add a journal entry
+  updateJournalEntry:
+    summary: Change a journal entry
+  bulkCreateJournalEntries:
+    summary: Create several journal entries
+  createJournalEntryAttachment:
+    summary: Attach a file to a journal entry
+fields:
+  AccountingBasis: Which accounting basis the entry posts to.
+  EntryDate: ""
+  LineItems: The debit and credit lines that make up the entry.
+  Credit: Amount credited by this line.
+  Debit: Amount debited by this line.
+  Description: Free-text description of this line.
+  GlAccountId: The general ledger account (by ID) that this line posts to.
+  PropertyId: ID of the property the entry belongs to.
+  ReferenceNumber: Reference number recorded on the entry.
+  Remarks: Free-text remarks on the entry.
+  ScheduledReversalDate: Date the entry is scheduled to be reversed.
+types:
+  JournalEntryListFilterFields:
+    Id: Only the entries with these IDs; several IDs allowed.
+    PropertyId: Only entries for these properties; several IDs allowed.
+  JournalEntryCreateParams:
+    Id: ""
+  JournalEntryCreateResponse:
+    Id: ID of the journal entry that was created.
+  JournalEntryUpdateParams:
+    Id: ""
+  JournalEntryUpdateResponse:
+    Id: ID of the journal entry that was updated.
+  JournalEntryBulkCreateParams.Data:
+    Id: ""
+  JournalEntryAttachmentCreateResponse:
+    Id: ID of the attachment that was created.

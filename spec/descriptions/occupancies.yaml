@@ -1,0 +1,22 @@
+operations:
+  listOccupancyAttachments:
+    summary: List files attached to occupancies
+  getOccupancyDocuments:
+    summary: List lease and supporting documents on occupancies
+  createOccupancyAttachment:
+    summary: Upload a file to an occupancy
+fields:
+  Name: Name of the attached file.
+  SharedWithTenants: Whether the attachment is shared with tenants.
+  SharedWithOwners: Whether the attachment is shared with owners.
+  DocumentName: Name of the document.
+  DocumentType: Kind of document.
+  LeaseCounterSignedDate: Date the lease was countersigned.
+  LeaseStartDate: Start date of the lease the document covers.
+  LeaseEndDate: When the lease named in the document ends.
+  OccupancyDocuments: Documents for this occupancy.
+types:
+  OccupancyAttachmentListFilterFields:
+    OccupancyId: Only attachments on this occupancy.
+  OccupancyDocumentListFilterFields:
+    OccupancyId: Only documents for these occupancies.

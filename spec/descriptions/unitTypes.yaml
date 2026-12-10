@@ -1,0 +1,44 @@
+operations:
+  getUnitTypes:
+    summary: List unit types
+  updateUnitType:
+    summary: Edit a unit type's details
+  bulkCreateUnitTypes:
+    summary: Create several unit types
+  getUnitTypesMarketingPhotos:
+    summary: List unit type marketing photos
+  getUnitTypesPhotos:
+    summary: List unit type photos
+
+fields:
+  Name: Name of the unit type.
+  ApplicationFee: Amount an applicant pays when applying for units of this type.
+  Amenities: Names of the amenities offered with units of this type.
+  CatsAllowed: Whether cats are allowed in units of this type.
+  DogsAllowed: Which dogs are allowed in units of this type, if any.
+  Deposit: Deposit amount for units of this type.
+  FutureMarketRent: Planned future market rent; takes effect on `FutureMarketRentEffectiveOn`.
+  FutureMarketRentEffectiveOn: When `FutureMarketRent` takes effect.
+  MarketRent: Market rent for units of this type.
+  MarketingTitle: Headline used when units of this type are marketed.
+  MarketingDescription: Description used when units of this type are marketed.
+  SquareFeet: Floor area of units of this type in square feet.
+  UseUnitTypePhotos: Whether units of this type use the unit type's photos.
+  YouTubeURL: Link to a YouTube video of units of this type.
+  UnitTypeId: ID of the unit type.
+  Position: Where the photo sits in the unit type's photo display order.
+
+types:
+  UnitType:
+    PropertyId: Property the unit type belongs to.
+  UnitTypeListFilterFields:
+    Id: Only the unit types with these IDs.
+  UnitTypeBulkCreateParams.Data:
+    PropertyId: Property the new unit type belongs to.
+  UnitTypeMarketingPhotoListFilterFields:
+    Id: Only the marketing photos with these IDs.
+    UnitTypeId: Only marketing photos of these unit types.
+  UnitTypePhotoListFilterFields:
+    UnitTypeId: Only photos of these unit types.
+  UnitTypeUpdateResponse:
+    Id: ID of the updated unit type.

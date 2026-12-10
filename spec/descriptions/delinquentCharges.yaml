@@ -1,0 +1,14 @@
+operations:
+  getDelinquentCharges:
+    summary: List delinquent charges
+fields:
+  AmountDue: Amount due on the charge.
+  ChargedOn: Date of the charge.
+  Description: Text describing the charge.
+  Subsidy: ""
+  GlAccountId: ID of the general ledger account the charge posts to.
+  OccupancyId: ID of the occupancy the charge is billed to.
+  PropertyId: Only delinquent charges at this property.
+types:
+  DelinquentChargeListFilters:
+    Id: Only delinquent charges with this ID, or one of these IDs.

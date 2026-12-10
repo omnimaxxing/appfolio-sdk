@@ -1,0 +1,28 @@
+operations:
+  getRecurringCharges:
+    summary: List recurring charges
+  createRecurringCharges:
+    summary: Create a recurring charge on an occupancy
+  bulkCreateRecurringCharges:
+    summary: Create several recurring charges
+  updateRecurringCharge:
+    summary: Change a recurring charge
+fields:
+  Amount: Amount charged each period.
+  Description: Text describing the charge.
+  Frequency: How often the charge repeats.
+  EndDate: Date the recurring charge ends.
+  StartDate: Date the recurring charge starts.
+  ProrateFirstMonth: Whether the first month's charge is prorated.
+  ProrateLastMonth: Whether the last month's charge is prorated.
+  GlAccountId: ID of the general ledger account the charge posts to.
+  OccupancyId: ID of the occupancy the charge is billed to.
+types:
+  RecurringChargeListFilterFields:
+    OccupancyId: Only recurring charges on these occupancies.
+  RecurringChargeCreateResponse:
+    Id: ID of the recurring charge that was created.
+  RecurringChargeUpdateResponse:
+    Id: ID of the recurring charge that was updated.
+  RecurringChargeUpdateParams:
+    Id: ID of the recurring charge being changed.

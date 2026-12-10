@@ -1,0 +1,29 @@
+operations:
+  getInventories:
+    summary: List inventory items
+  createInventory:
+    summary: Create an inventory item
+  updateInventory:
+    summary: Change an inventory item
+  deleteInventory:
+    summary: Remove an inventory item
+  bulkCreateInventories:
+    summary: Create several inventory items in one async job
+
+fields:
+  Name: Name of the inventory item.
+  Quantity: Number of units in stock.
+  Reorder: ""
+  Cost: Cost of the item.
+  Description: Description of the item.
+  PartNumber: Part number of the item.
+  Shelf: Shelf where the item is stored.
+  Category: Category the item is filed under.
+  LocationId: ID of the inventory location holding the item.
+  VendorId: ID of the vendor tied to the item.
+  MarkUpType: Whether `MarkUp` is a percentage or a fixed amount.
+  MarkUp: Markup added on top of the cost. `MarkUpType` says whether it is a percentage or a fixed amount.
+
+types:
+  InventoryListFilterFields:
+    Id: Only inventory items with these IDs.

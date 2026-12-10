@@ -1,0 +1,31 @@
+# appfolio-sdk
+
+> Typed TypeScript SDK for the AppFolio Property Manager Database API v0 (spec 2026-12-09, 169 operations). Server-only. OAuth by default; rate limiting, retries, idempotency, pagination and sensitive-field stripping are built in.
+
+Rules that matter most: filter and field names are AppFolio's PascalCase names; most list endpoints require a filter (use `{ LastUpdatedAtFrom: AppFolio.EPOCH }` for a full sync); iterate lists with `for await`; store job IDs from async bulk methods; never import the client into browser code.
+
+## Start here
+
+- [AGENTS.md](AGENTS.md): setup, the five rules, gotchas, error handling
+- [api.md](api.md): every resource and method with signatures
+- [docs/gotchas.md](docs/gotchas.md): API behaviors the spec doesn't tell you
+- [docs/errors.md](docs/errors.md): every error class and what to do
+
+## Recipes
+
+- [Bulk writes with jobs](docs/recipes/bulk-with-jobs.md)
+- [Convex setup](docs/recipes/convex-setup.md)
+- [Create a bill with an attachment](docs/recipes/create-bill-with-attachment.md)
+- [Full backfill](docs/recipes/full-backfill.md)
+- [Incremental sync](docs/recipes/incremental-sync.md)
+- [Multiple databases (e.g. production and practice)](docs/recipes/multiple-databases.md)
+- [Next.js setup](docs/recipes/nextjs-setup.md)
+- [Migrating from Basic Auth to OAuth](docs/recipes/oauth-migration.md)
+- [Testing with the mock AppFolio](docs/recipes/testing-with-mock.md)
+- [Webhooks in a Next.js route handler](docs/recipes/webhooks-nextjs.md)
+
+## Reference
+
+- [docs/naming-map.md](docs/naming-map.md): AppFolio operationId → SDK method
+- [docs/auth.md](docs/auth.md): OAuth, Basic Auth sunset, multiple databases
+- [docs/security.md](docs/security.md): credentials, sensitive fields, server-only

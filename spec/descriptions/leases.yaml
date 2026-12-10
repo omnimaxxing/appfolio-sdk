@@ -1,0 +1,30 @@
+operations:
+  getLeases:
+    summary: List leases
+  updateLease:
+    summary: Edit a lease's end date or month-to-month status
+  getLeaseRenewalPricings:
+    summary: List renewal prices for leases
+  putBulkLeaseRenewalPricings:
+    summary: Set renewal prices for many leases at once
+fields:
+  IsMtm: True when the lease runs month to month.
+  StartOn: Date the lease term starts.
+  EndOn: Date the lease term ends.
+  RenewedOn: ""
+  Status: ""
+  RenewalStatus: Where the lease's current renewal stands, from not started through signing.
+  RenewalOfferId: ID of the renewal offer for this lease.
+  RenewalStartOn: Start date of the renewal term.
+  RenewalEndOn: End date of the renewal term.
+  RenewalIsMtm: Whether the renewal term is month-to-month.
+  LeaseId: ID of the lease.
+  StartDate: Date this renewal price starts.
+  Price: Price quoted for renewing the lease.
+  LeaseTerm: Length of the lease term this price applies to.
+types:
+  LeaseListFilters:
+    LeaseId: Only leases with these IDs.
+    OccupancyId: ""
+  LeaseRenewalPricingListFilterFields:
+    LeaseId: Only renewal prices for these leases.

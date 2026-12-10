@@ -1,0 +1,23 @@
+operations:
+  getGlDetail:
+    summary: List general ledger entries
+    description: Reports on Cash basis unless AccountingBasis says otherwise; each request covers at most 3 months.
+fields:
+  LineItemId: ID of this general ledger line.
+  Date: Date of the entry line.
+  Reference: ""
+  Remarks: Free-text remarks attached to the entry.
+  Description: Free-text description of the line.
+  Credit: Credit amount, a string with thousands separators (e.g. "1,234.56").
+  Debit: Debit amount, a string with thousands separators (e.g. "1,234.56").
+  TransactionId: ID of the transaction this line belongs to.
+  TransactionType: Kind of transaction the line came from.
+  AccountingBasis: Accounting basis to report on.
+  DateFrom: First day of the date range, inclusive.
+  DateTo: Last day of the date range, inclusive; at most 3 months after DateFrom.
+  LastUpdatedOnFrom: Start of a last-updated date window; use it with LastUpdatedOnTo in place of PropertyId.
+  LastUpdatedOnTo: End of the last-updated date window; at most 2 days after LastUpdatedOnFrom when PropertyId is omitted.
+types:
+  GlDetailListFilterFields:
+    GlAccountId: Only lines posted to these general ledger accounts; several IDs allowed.
+    PropertyId: Properties to report on; several IDs allowed. Omit only when using the last-updated window.

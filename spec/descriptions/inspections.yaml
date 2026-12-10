@@ -1,0 +1,20 @@
+operations:
+  createInspection:
+    summary: Create an inspection
+  updateInspection:
+    summary: Edit an inspection
+  deleteInspection:
+    summary: Delete an inspection
+  bulkCreateInspections:
+    summary: Create several inspections
+  createInspectionAttachment:
+    summary: Attach a file to an inspection
+fields:
+  Name: Name of the inspection.
+  InspectionDate: Date the inspection took place.
+  Status: ""
+  URL: ""
+  inspection: The inspection to create.
+types:
+  InspectionUpdateParams:
+    InspectionDate: ""

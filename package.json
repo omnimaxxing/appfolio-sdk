@@ -1,0 +1,34 @@
+{
+  "name": "appfolio-sdk-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "gen": "node packages/codegen/src/cli.ts gen",
+    "spec:apply": "node packages/codegen/src/cli.ts apply",
+    "spec:diff": "node packages/codegen/src/cli.ts diff",
+    "build": "pnpm --filter appfolio-sdk build",
+    "typecheck": "pnpm -r --workspace-concurrency=1 typecheck && tsc -p tsconfig.scripts.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:types": "pnpm --filter appfolio-sdk test:types",
+    "test:live": "node scripts/live-observe.ts",
+    "docs:check": "node packages/codegen/src/cli.ts docs-check",
+    "example:dev": "pnpm --filter next-app dev",
+    "check:dist": "node scripts/check-dist.ts",
+    "test:live:write": "node scripts/live-write.ts",
+    "descriptions:check": "node packages/codegen/src/cli.ts descriptions-check",
+    "descriptions:lint": "node packages/codegen/src/cli.ts descriptions-lint"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

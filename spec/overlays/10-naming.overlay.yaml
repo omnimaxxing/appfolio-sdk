@@ -1,0 +1,851 @@
+overlay: 1.0.0
+info:
+  title: Resource and method names for every operation
+  version: 2026-12-09
+actions:
+  - target: $.paths['/bank_accounts'].get
+    description: getBankAccounts → appfolio.bankAccounts.list()
+    update:
+      x-sdk-resource: bankAccounts
+      x-sdk-method: list
+  - target: $.paths['/bank_accounts/bulk'].post
+    description: bulkCreateBankAccounts → appfolio.bankAccounts.bulkCreate()
+    update:
+      x-sdk-resource: bankAccounts
+      x-sdk-method: bulkCreate
+  - target: $.paths['/bills'].get
+    description: getBills → appfolio.bills.list()
+    update:
+      x-sdk-resource: bills
+      x-sdk-method: list
+  - target: $.paths['/bills'].post
+    description: createBill → appfolio.bills.create()
+    update:
+      x-sdk-resource: bills
+      x-sdk-method: create
+  - target: $.paths['/bills/{billId}'].patch
+    description: updateBill → appfolio.bills.update()
+    update:
+      x-sdk-resource: bills
+      x-sdk-method: update
+  - target: $.paths['/bills/attachments'].get
+    description: listBillAttachments → appfolio.bills.attachments.list()
+    update:
+      x-sdk-resource: bills.attachments
+      x-sdk-method: list
+  - target: $.paths['/bills/{BillId}/attachments'].post
+    description: createBillAttachment → appfolio.bills.attachments.create()
+    update:
+      x-sdk-resource: bills.attachments
+      x-sdk-method: create
+  - target: $.paths['/bills/bulk'].post
+    description: bulkCreateBill → appfolio.bills.bulkCreate()
+    update:
+      x-sdk-resource: bills
+      x-sdk-method: bulkCreate
+  - target: $.paths['/bills/bulk/async'].post
+    description: bulkCreateBillAsync → appfolio.bills.bulkCreateAsync()
+    update:
+      x-sdk-resource: bills
+      x-sdk-method: bulkCreateAsync
+  - target: $.paths['/ca/bank_balances'].get
+    description: getCaBankBalances → appfolio.communityAssociations.bankBalances.list()
+    update:
+      x-sdk-resource: communityAssociations.bankBalances
+      x-sdk-method: list
+  - target: $.paths['/ca/board_members'].get
+    description: getCaBoardMembers → appfolio.communityAssociations.boardMembers.list()
+    update:
+      x-sdk-resource: communityAssociations.boardMembers
+      x-sdk-method: list
+  - target: $.paths['/ca/homeowners'].get
+    description: getCaHomeowners → appfolio.communityAssociations.homeowners.list()
+    update:
+      x-sdk-resource: communityAssociations.homeowners
+      x-sdk-method: list
+  - target: $.paths['/ca/homeowner_ledgers'].get
+    description: getCaHomeownerLedgers → appfolio.communityAssociations.homeownerLedgers.list()
+    update:
+      x-sdk-resource: communityAssociations.homeownerLedgers
+      x-sdk-method: list
+  - target: $.paths['/ca/renters'].get
+    description: getCaRenters → appfolio.communityAssociations.renters.list()
+    update:
+      x-sdk-resource: communityAssociations.renters
+      x-sdk-method: list
+  - target: $.paths['/ca/rules'].get
+    description: getCaRules → appfolio.communityAssociations.rules.list()
+    update:
+      x-sdk-resource: communityAssociations.rules
+      x-sdk-method: list
+  - target: $.paths['/ca/units'].get
+    description: getCaUnits → appfolio.communityAssociations.units.list()
+    update:
+      x-sdk-resource: communityAssociations.units
+      x-sdk-method: list
+  - target: $.paths['/ca/violations'].get
+    description: getCaViolations → appfolio.communityAssociations.violations.list()
+    update:
+      x-sdk-resource: communityAssociations.violations
+      x-sdk-method: list
+  - target: $.paths['/ca/violations'].post
+    description: createCaViolation → appfolio.communityAssociations.violations.create()
+    update:
+      x-sdk-resource: communityAssociations.violations
+      x-sdk-method: create
+  - target: $.paths['/ca/violations/{violationId}/attachments'].post
+    description: createCaViolationAttachment → appfolio.communityAssociations.violations.attachments.create()
+    update:
+      x-sdk-resource: communityAssociations.violations.attachments
+      x-sdk-method: create
+  - target: $.paths['/ca/violations/{violationId}'].patch
+    description: updateCaViolation → appfolio.communityAssociations.violations.update()
+    update:
+      x-sdk-resource: communityAssociations.violations
+      x-sdk-method: update
+  - target: $.paths['/charges'].get
+    description: getCharges → appfolio.charges.list()
+    update:
+      x-sdk-resource: charges
+      x-sdk-method: list
+  - target: $.paths['/charges'].post
+    description: createCharge → appfolio.charges.create()
+    update:
+      x-sdk-resource: charges
+      x-sdk-method: create
+  - target: $.paths['/charges/bulk'].post
+    description: bulkCreateCharge → appfolio.charges.bulkCreate()
+    update:
+      x-sdk-resource: charges
+      x-sdk-method: bulkCreate
+  - target: $.paths['/charges/bulk/async'].post
+    description: bulkCreateChargeAsync → appfolio.charges.bulkCreateAsync()
+    update:
+      x-sdk-resource: charges
+      x-sdk-method: bulkCreateAsync
+  - target: $.paths['/charges/{ChargeId}/attachments'].post
+    description: createChargeAttachment → appfolio.charges.attachments.create()
+    update:
+      x-sdk-resource: charges.attachments
+      x-sdk-method: create
+  - target: $.paths['/ca/associations'].get
+    description: getCommunityAssociations → appfolio.communityAssociations.list()
+    update:
+      x-sdk-resource: communityAssociations
+      x-sdk-method: list
+  - target: $.paths['/corporate_entities'].get
+    description: getCorporateEntities → appfolio.corporateEntities.list()
+    update:
+      x-sdk-resource: corporateEntities
+      x-sdk-method: list
+  - target: $.paths['/corporate_entities/{CorporateEntityId}/attachments'].post
+    description: createCorporateEntityAttachment → appfolio.corporateEntities.attachments.create()
+    update:
+      x-sdk-resource: corporateEntities.attachments
+      x-sdk-method: create
+  - target: $.paths['/corporate_entities/attachments'].get
+    description: listCorporateEntityAttachments → appfolio.corporateEntities.attachments.list()
+    update:
+      x-sdk-resource: corporateEntities.attachments
+      x-sdk-method: list
+  - target: $.paths['/corporate/gl_accounts/bulk'].post
+    description: bulkCreateCorporateGlAccounts → appfolio.corporateGlAccounts.bulkCreate()
+    update:
+      x-sdk-resource: corporateGlAccounts
+      x-sdk-method: bulkCreate
+  - target: $.paths['/custom_fields'].get
+    description: getCustomFields → appfolio.customFields.list()
+    update:
+      x-sdk-resource: customFields
+      x-sdk-method: list
+  - target: $.paths['/delinquent_charges'].get
+    description: getDelinquentCharges → appfolio.delinquentCharges.list()
+    update:
+      x-sdk-resource: delinquentCharges
+      x-sdk-method: list
+  - target: $.paths['/folders'].get
+    description: getfolders → appfolio.folders.list()
+    update:
+      x-sdk-resource: folders
+      x-sdk-method: list
+  - target: $.paths['/folders/bulk'].post
+    description: bulkCreateFolders → appfolio.folders.bulkCreate()
+    update:
+      x-sdk-resource: folders
+      x-sdk-method: bulkCreate
+  - target: $.paths['/gl_accounts'].get
+    description: getGlAccounts → appfolio.glAccounts.list()
+    update:
+      x-sdk-resource: glAccounts
+      x-sdk-method: list
+  - target: $.paths['/gl_accounts/bulk'].post
+    description: bulkCreateGlAccounts → appfolio.glAccounts.bulkCreate()
+    update:
+      x-sdk-resource: glAccounts
+      x-sdk-method: bulkCreate
+  - target: $.paths['/gl_details'].get
+    description: getGlDetail → appfolio.glDetails.list()
+    update:
+      x-sdk-resource: glDetails
+      x-sdk-method: list
+  - target: $.paths['/inspections/{InspectionId}/attachments'].post
+    description: createInspectionAttachment → appfolio.inspections.attachments.create()
+    update:
+      x-sdk-resource: inspections.attachments
+      x-sdk-method: create
+  - target: $.paths['/inspections'].post
+    description: createInspection → appfolio.inspections.create()
+    update:
+      x-sdk-resource: inspections
+      x-sdk-method: create
+  - target: $.paths['/inspections/bulk'].post
+    description: bulkCreateInspections → appfolio.inspections.bulkCreate()
+    update:
+      x-sdk-resource: inspections
+      x-sdk-method: bulkCreate
+  - target: $.paths['/inspections/{InspectionId}'].patch
+    description: updateInspection → appfolio.inspections.update()
+    update:
+      x-sdk-resource: inspections
+      x-sdk-method: update
+  - target: $.paths['/inspections/{InspectionId}'].delete
+    description: deleteInspection → appfolio.inspections.delete()
+    update:
+      x-sdk-resource: inspections
+      x-sdk-method: delete
+  - target: $.paths['/inventories'].get
+    description: getInventories → appfolio.inventories.list()
+    update:
+      x-sdk-resource: inventories
+      x-sdk-method: list
+  - target: $.paths['/inventories'].post
+    description: createInventory → appfolio.inventories.create()
+    update:
+      x-sdk-resource: inventories
+      x-sdk-method: create
+  - target: $.paths['/inventories/bulk'].post
+    description: bulkCreateInventories → appfolio.inventories.bulkCreate()
+    update:
+      x-sdk-resource: inventories
+      x-sdk-method: bulkCreate
+  - target: $.paths['/inventories/{Id}'].patch
+    description: updateInventory → appfolio.inventories.update()
+    update:
+      x-sdk-resource: inventories
+      x-sdk-method: update
+  - target: $.paths['/inventories/{Id}'].delete
+    description: deleteInventory → appfolio.inventories.delete()
+    update:
+      x-sdk-resource: inventories
+      x-sdk-method: delete
+  - target: $.paths['/inventory_locations'].get
+    description: getInventoryLocations → appfolio.inventoryLocations.list()
+    update:
+      x-sdk-resource: inventoryLocations
+      x-sdk-method: list
+  - target: $.paths['/inventory_locations'].post
+    description: createInventoryLocation → appfolio.inventoryLocations.create()
+    update:
+      x-sdk-resource: inventoryLocations
+      x-sdk-method: create
+  - target: $.paths['/inventory_locations/bulk'].post
+    description: bulkCreateInventoryLocations → appfolio.inventoryLocations.bulkCreate()
+    update:
+      x-sdk-resource: inventoryLocations
+      x-sdk-method: bulkCreate
+  - target: $.paths['/inventory_locations/{Id}'].patch
+    description: updateInventoryLocation → appfolio.inventoryLocations.update()
+    update:
+      x-sdk-resource: inventoryLocations
+      x-sdk-method: update
+  - target: $.paths['/jobs'].get
+    description: getjobs → appfolio.jobs.list(). Record type is JobRecord because `Job` is the SDK's job handle class.
+    update:
+      x-sdk-resource: jobs
+      x-sdk-method: list
+      x-sdk-type-base: JobRecord
+  - target: $.paths['/journal_entries'].get
+    description: getJournalEntries → appfolio.journalEntries.list()
+    update:
+      x-sdk-resource: journalEntries
+      x-sdk-method: list
+  - target: $.paths['/journal_entries'].post
+    description: createJournalEntry → appfolio.journalEntries.create()
+    update:
+      x-sdk-resource: journalEntries
+      x-sdk-method: create
+  - target: $.paths['/journal_entries/{JournalEntryId}'].patch
+    description: updateJournalEntry → appfolio.journalEntries.update()
+    update:
+      x-sdk-resource: journalEntries
+      x-sdk-method: update
+  - target: $.paths['/journal_entries/bulk'].post
+    description: bulkCreateJournalEntries → appfolio.journalEntries.bulkCreate()
+    update:
+      x-sdk-resource: journalEntries
+      x-sdk-method: bulkCreate
+  - target: $.paths['/journal_entries/{JournalEntryId}/attachments'].post
+    description: createJournalEntryAttachment → appfolio.journalEntries.attachments.create()
+    update:
+      x-sdk-resource: journalEntries.attachments
+      x-sdk-method: create
+  - target: $.paths['/late_fee_policies'].get
+    description: getLateFeePolicies → appfolio.lateFeePolicies.list()
+    update:
+      x-sdk-resource: lateFeePolicies
+      x-sdk-method: list
+  - target: $.paths['/late_fee_policies/bulk'].post
+    description: bulkCreateLateFeePolicies → appfolio.lateFeePolicies.bulkCreate()
+    update:
+      x-sdk-resource: lateFeePolicies
+      x-sdk-method: bulkCreate
+  - target: $.paths['/leads'].get
+    description: getLeads → appfolio.leads.list()
+    update:
+      x-sdk-resource: leads
+      x-sdk-method: list
+  - target: $.paths['/leads'].post
+    description: createLead → appfolio.leads.create()
+    update:
+      x-sdk-resource: leads
+      x-sdk-method: create
+  - target: $.paths['/leads/{leadId}'].patch
+    description: updateLead → appfolio.leads.update()
+    update:
+      x-sdk-resource: leads
+      x-sdk-method: update
+  - target: $.paths['/leads/notes'].get
+    description: getLeadsNotes → appfolio.leads.notes.list()
+    update:
+      x-sdk-resource: leads.notes
+      x-sdk-method: list
+  - target: $.paths['/leads/{GuestCardId}/notes'].post
+    description: createLeadNote → appfolio.leads.notes.create()
+    update:
+      x-sdk-resource: leads.notes
+      x-sdk-method: create
+  - target: $.paths['/leads/{GuestCardId}/notes/{Id}'].patch
+    description: updateLeadNote → appfolio.leads.notes.update()
+    update:
+      x-sdk-resource: leads.notes
+      x-sdk-method: update
+  - target: $.paths['/leases'].get
+    description: getLeases → appfolio.leases.list()
+    update:
+      x-sdk-resource: leases
+      x-sdk-method: list
+  - target: $.paths['/leases/{LeaseId}'].patch
+    description: updateLease → appfolio.leases.update()
+    update:
+      x-sdk-resource: leases
+      x-sdk-method: update
+  - target: $.paths['/leases/renewal_pricings'].get
+    description: getLeaseRenewalPricings → appfolio.leases.renewalPricings.list()
+    update:
+      x-sdk-resource: leases.renewalPricings
+      x-sdk-method: list
+  - target: $.paths['/leases/renewal_pricings/bulk'].put
+    description: putBulkLeaseRenewalPricings → appfolio.leases.renewalPricings.bulkPut()
+    update:
+      x-sdk-resource: leases.renewalPricings
+      x-sdk-method: bulkPut
+  - target: $.paths['/listings'].get
+    description: getListings → appfolio.listings.list()
+    update:
+      x-sdk-resource: listings
+      x-sdk-method: list
+  - target: $.paths['/occupancies/{OccupancyId}/attachments'].post
+    description: createOccupancyAttachment → appfolio.occupancies.attachments.create()
+    update:
+      x-sdk-resource: occupancies.attachments
+      x-sdk-method: create
+  - target: $.paths['/occupancies/attachments'].get
+    description: listOccupancyAttachments → appfolio.occupancies.attachments.list()
+    update:
+      x-sdk-resource: occupancies.attachments
+      x-sdk-method: list
+  - target: $.paths['/occupancies/documents'].get
+    description: getOccupancyDocuments → appfolio.occupancies.documents.list()
+    update:
+      x-sdk-resource: occupancies.documents
+      x-sdk-method: list
+  - target: $.paths['/owners'].get
+    description: getOwners → appfolio.owners.list()
+    update:
+      x-sdk-resource: owners
+      x-sdk-method: list
+  - target: $.paths['/owners'].post
+    description: createOwner → appfolio.owners.create()
+    update:
+      x-sdk-resource: owners
+      x-sdk-method: create
+  - target: $.paths['/owners/{ownerId}'].get
+    description: getOwner → appfolio.owners.retrieve()
+    update:
+      x-sdk-resource: owners
+      x-sdk-method: retrieve
+  - target: $.paths['/owners/{ownerId}'].patch
+    description: updateOwner → appfolio.owners.update()
+    update:
+      x-sdk-resource: owners
+      x-sdk-method: update
+  - target: $.paths['/owners/bulk'].post
+    description: bulkCreateOwners → appfolio.owners.bulkCreate()
+    update:
+      x-sdk-resource: owners
+      x-sdk-method: bulkCreate
+  - target: $.paths['/owners/{OwnerId}/attachments'].post
+    description: createOwnerAttachment → appfolio.owners.attachments.create()
+    update:
+      x-sdk-resource: owners.attachments
+      x-sdk-method: create
+  - target: $.paths['/owners/attachments'].get
+    description: listOwnerAttachments → appfolio.owners.attachments.list()
+    update:
+      x-sdk-resource: owners.attachments
+      x-sdk-method: list
+  - target: $.paths['/owners/notes'].get
+    description: getOwnersNotes → appfolio.owners.notes.list()
+    update:
+      x-sdk-resource: owners.notes
+      x-sdk-method: list
+  - target: $.paths['/owners/{OwnerId}/notes'].post
+    description: createOwnerNote → appfolio.owners.notes.create()
+    update:
+      x-sdk-resource: owners.notes
+      x-sdk-method: create
+  - target: $.paths['/owners/{OwnerId}/notes/{Id}'].patch
+    description: updateOwnerNote → appfolio.owners.notes.update()
+    update:
+      x-sdk-resource: owners.notes
+      x-sdk-method: update
+  - target: $.paths['/owner_groups'].get
+    description: getOwnerGroups → appfolio.ownerGroups.list()
+    update:
+      x-sdk-resource: ownerGroups
+      x-sdk-method: list
+  - target: $.paths['/owner_groups'].post
+    description: createOwnerGroup → appfolio.ownerGroups.create()
+    update:
+      x-sdk-resource: ownerGroups
+      x-sdk-method: create
+  - target: $.paths['/owner_groups/{id}'].patch
+    description: updateOwnerGroup → appfolio.ownerGroups.update()
+    update:
+      x-sdk-resource: ownerGroups
+      x-sdk-method: update
+  - target: $.paths['/payables'].get
+    description: getPayables → appfolio.payables.list()
+    update:
+      x-sdk-resource: payables
+      x-sdk-method: list
+  - target: $.paths['/portfolios'].get
+    description: getPortfolios → appfolio.portfolios.list()
+    update:
+      x-sdk-resource: portfolios
+      x-sdk-method: list
+  - target: $.paths['/portfolios/{portfolioId}'].patch
+    description: updatePortfolio → appfolio.portfolios.update()
+    update:
+      x-sdk-resource: portfolios
+      x-sdk-method: update
+  - target: $.paths['/properties'].get
+    description: getProperties → appfolio.properties.list()
+    update:
+      x-sdk-resource: properties
+      x-sdk-method: list
+  - target: $.paths['/properties/bulk'].post
+    description: bulkCreateProperties → appfolio.properties.bulkCreate()
+    update:
+      x-sdk-resource: properties
+      x-sdk-method: bulkCreate
+  - target: $.paths['/properties/amenity_pricings/bulk'].put
+    description: bulkUpdateAmenityPricings → appfolio.properties.amenityPricings.bulkPut()
+    update:
+      x-sdk-resource: properties.amenityPricings
+      x-sdk-method: bulkPut
+  - target: $.paths['/properties/{propertyId}'].patch
+    description: updateProperty → appfolio.properties.update()
+    update:
+      x-sdk-resource: properties
+      x-sdk-method: update
+  - target: $.paths['/properties/attachments'].get
+    description: listPropertyAttachments → appfolio.properties.attachments.list()
+    update:
+      x-sdk-resource: properties.attachments
+      x-sdk-method: list
+  - target: $.paths['/properties/{PropertyId}/attachments'].post
+    description: createPropertyAttachment → appfolio.properties.attachments.create()
+    update:
+      x-sdk-resource: properties.attachments
+      x-sdk-method: create
+  - target: $.paths['/properties/notes'].get
+    description: getPropertiesNotes → appfolio.properties.notes.list()
+    update:
+      x-sdk-resource: properties.notes
+      x-sdk-method: list
+  - target: $.paths['/properties/{PropertyId}/notes'].post
+    description: createpropertyNote → appfolio.properties.notes.create()
+    update:
+      x-sdk-resource: properties.notes
+      x-sdk-method: create
+  - target: $.paths['/properties/{PropertyId}/notes/{Id}'].patch
+    description: updatepropertyNote → appfolio.properties.notes.update()
+    update:
+      x-sdk-resource: properties.notes
+      x-sdk-method: update
+  - target: $.paths['/properties/marketing_photos'].get
+    description: getPropertiesMarketingPhotos → appfolio.properties.marketingPhotos.list()
+    update:
+      x-sdk-resource: properties.marketingPhotos
+      x-sdk-method: list
+  - target: $.paths['/properties/{PropertyId}/marketing_photos/{MarketingPhotoId}'].patch
+    description: updatePropertyMarketingPhoto → appfolio.properties.marketingPhotos.update()
+    update:
+      x-sdk-resource: properties.marketingPhotos
+      x-sdk-method: update
+  - target: $.paths['/properties/{PropertyId}/marketing_photos/{MarketingPhotoId}'].delete
+    description: deletePropertyMarketingPhoto → appfolio.properties.marketingPhotos.delete()
+    update:
+      x-sdk-resource: properties.marketingPhotos
+      x-sdk-method: delete
+  - target: $.paths['/properties/photos'].get
+    description: getPropertiesPhotos → appfolio.properties.photos.list()
+    update:
+      x-sdk-resource: properties.photos
+      x-sdk-method: list
+  - target: $.paths['/properties/{PropertyId}/marketing_photos'].post
+    description: createPropertyMarketingPhoto → appfolio.properties.marketingPhotos.create()
+    update:
+      x-sdk-resource: properties.marketingPhotos
+      x-sdk-method: create
+  - target: $.paths['/properties/{PropertyId}/photos'].post
+    description: createPropertyPhoto → appfolio.properties.photos.create()
+    update:
+      x-sdk-resource: properties.photos
+      x-sdk-method: create
+  - target: $.paths['/properties/{PropertyId}/photos/{PhotoId}'].patch
+    description: updatepropertyPhoto → appfolio.properties.photos.update()
+    update:
+      x-sdk-resource: properties.photos
+      x-sdk-method: update
+  - target: $.paths['/properties/{PropertyId}/photos/{PhotoId}'].delete
+    description: deletePropertyPhoto → appfolio.properties.photos.delete()
+    update:
+      x-sdk-resource: properties.photos
+      x-sdk-method: delete
+  - target: $.paths['/property_groups'].get
+    description: getPropertyGroups → appfolio.propertyGroups.list()
+    update:
+      x-sdk-resource: propertyGroups
+      x-sdk-method: list
+  - target: $.paths['/property_groups/{propertyGroupId}'].patch
+    description: updatePropertyGroup → appfolio.propertyGroups.update()
+    update:
+      x-sdk-resource: propertyGroups
+      x-sdk-method: update
+  - target: $.paths['/purchase_orders'].get
+    description: getPurchaseOrders → appfolio.purchaseOrders.list()
+    update:
+      x-sdk-resource: purchaseOrders
+      x-sdk-method: list
+  - target: $.paths['/purchase_orders'].post
+    description: createPurchaseOrder → appfolio.purchaseOrders.create()
+    update:
+      x-sdk-resource: purchaseOrders
+      x-sdk-method: create
+  - target: $.paths['/purchase_orders/{purchaseOrderId}'].patch
+    description: updatePurchaseOrder → appfolio.purchaseOrders.update()
+    update:
+      x-sdk-resource: purchaseOrders
+      x-sdk-method: update
+  - target: $.paths['/recurring_charges'].get
+    description: getRecurringCharges → appfolio.recurringCharges.list()
+    update:
+      x-sdk-resource: recurringCharges
+      x-sdk-method: list
+  - target: $.paths['/recurring_charges'].post
+    description: createRecurringCharges → appfolio.recurringCharges.create()
+    update:
+      x-sdk-resource: recurringCharges
+      x-sdk-method: create
+  - target: $.paths['/recurring_charges/bulk'].post
+    description: bulkCreateRecurringCharges → appfolio.recurringCharges.bulkCreate()
+    update:
+      x-sdk-resource: recurringCharges
+      x-sdk-method: bulkCreate
+  - target: $.paths['/recurring_charges/{recurringChargeId}'].patch
+    description: updateRecurringCharge → appfolio.recurringCharges.update()
+    update:
+      x-sdk-resource: recurringCharges
+      x-sdk-method: update
+  - target: $.paths['/rental_applications/{RentalApplicationId}/attachments'].post
+    description: createRentalApplicationAttachment → appfolio.rentalApplications.attachments.create()
+    update:
+      x-sdk-resource: rentalApplications.attachments
+      x-sdk-method: create
+  - target: $.paths['/rental_applications'].get
+    description: getRentalApplications → appfolio.rentalApplications.list()
+    update:
+      x-sdk-resource: rentalApplications
+      x-sdk-method: list
+  - target: $.paths['/rental_applications/{rentalApplicationId}'].patch
+    description: updateRentalApplication → appfolio.rentalApplications.update()
+    update:
+      x-sdk-resource: rentalApplications
+      x-sdk-method: update
+  - target: $.paths['/rental_applications/notes'].get
+    description: getRentalApplicationsNotes → appfolio.rentalApplications.notes.list()
+    update:
+      x-sdk-resource: rentalApplications.notes
+      x-sdk-method: list
+  - target: $.paths['/rental_applications/{RentalApplicationId}/notes'].post
+    description: createRentalApplicationNote → appfolio.rentalApplications.notes.create()
+    update:
+      x-sdk-resource: rentalApplications.notes
+      x-sdk-method: create
+  - target: $.paths['/rental_applications/{RentalApplicationId}/notes/{Id}'].patch
+    description: updateRentalApplicationNote → appfolio.rentalApplications.notes.update()
+    update:
+      x-sdk-resource: rentalApplications.notes
+      x-sdk-method: update
+  - target: $.paths['/showings'].get
+    description: getShowings → appfolio.showings.list()
+    update:
+      x-sdk-resource: showings
+      x-sdk-method: list
+  - target: $.paths['/showings'].post
+    description: createShowing → appfolio.showings.create()
+    update:
+      x-sdk-resource: showings
+      x-sdk-method: create
+  - target: $.paths['/showings/{showingId}'].patch
+    description: updateShowing → appfolio.showings.update()
+    update:
+      x-sdk-resource: showings
+      x-sdk-method: update
+  - target: $.paths['/tenants'].get
+    description: getTenants → appfolio.tenants.list()
+    update:
+      x-sdk-resource: tenants
+      x-sdk-method: list
+  - target: $.paths['/tenants/{tenantId}'].patch
+    description: updateTenant → appfolio.tenants.update()
+    update:
+      x-sdk-resource: tenants
+      x-sdk-method: update
+  - target: $.paths['/tenants/notes'].get
+    description: getTenantsNotes → appfolio.tenants.notes.list()
+    update:
+      x-sdk-resource: tenants.notes
+      x-sdk-method: list
+  - target: $.paths['/tenants/{TenantId}/notes'].post
+    description: createTenantNote → appfolio.tenants.notes.create()
+    update:
+      x-sdk-resource: tenants.notes
+      x-sdk-method: create
+  - target: $.paths['/tenants/{TenantId}/notes/{Id}'].patch
+    description: updateTenantNote → appfolio.tenants.notes.update()
+    update:
+      x-sdk-resource: tenants.notes
+      x-sdk-method: update
+  - target: $.paths['/tenants/bulk'].patch
+    description: bulkUpdateTenants → appfolio.tenants.bulkUpdate()
+    update:
+      x-sdk-resource: tenants
+      x-sdk-method: bulkUpdate
+  - target: $.paths['/tenant_ledgers'].get
+    description: getTenantLedgers → appfolio.tenantLedgers.list()
+    update:
+      x-sdk-resource: tenantLedgers
+      x-sdk-method: list
+  - target: $.paths['/units'].get
+    description: getUnits → appfolio.units.list()
+    update:
+      x-sdk-resource: units
+      x-sdk-method: list
+  - target: $.paths['/units/bulk'].post
+    description: bulkCreateUnits → appfolio.units.bulkCreate()
+    update:
+      x-sdk-resource: units
+      x-sdk-method: bulkCreate
+  - target: $.paths['/units/bulk'].patch
+    description: bulkUpdateUnits → appfolio.units.bulkUpdate()
+    update:
+      x-sdk-resource: units
+      x-sdk-method: bulkUpdate
+  - target: $.paths['/units/pricing_matrices/bulk'].put
+    description: putBulkUnitPricingMatrix → appfolio.units.pricingMatrices.bulkPut()
+    update:
+      x-sdk-resource: units.pricingMatrices
+      x-sdk-method: bulkPut
+  - target: $.paths['/units/pricing_matrices/bulk/async'].put
+    description: putBulkUnitPricingMatrixAsync → appfolio.units.pricingMatrices.bulkPutAsync()
+    update:
+      x-sdk-resource: units.pricingMatrices
+      x-sdk-method: bulkPutAsync
+  - target: $.paths['/units/{unitId}'].patch
+    description: updateUnit → appfolio.units.update()
+    update:
+      x-sdk-resource: units
+      x-sdk-method: update
+  - target: $.paths['/units/{UnitId}/pricing_matrices'].put
+    description: putUnitPricingMatrix → appfolio.units.pricingMatrices.put()
+    update:
+      x-sdk-resource: units.pricingMatrices
+      x-sdk-method: put
+  - target: $.paths['/units/{UnitId}/attachments'].post
+    description: createUnitAttachment → appfolio.units.attachments.create()
+    update:
+      x-sdk-resource: units.attachments
+      x-sdk-method: create
+  - target: $.paths['/units/attachments'].get
+    description: listUnitAttachments → appfolio.units.attachments.list()
+    update:
+      x-sdk-resource: units.attachments
+      x-sdk-method: list
+  - target: $.paths['/units/notes'].get
+    description: getUnitsNotes → appfolio.units.notes.list()
+    update:
+      x-sdk-resource: units.notes
+      x-sdk-method: list
+  - target: $.paths['/units/{UnitId}/notes'].post
+    description: createUnitNote → appfolio.units.notes.create()
+    update:
+      x-sdk-resource: units.notes
+      x-sdk-method: create
+  - target: $.paths['/units/{UnitId}/notes/{Id}'].patch
+    description: updateUnitNote → appfolio.units.notes.update()
+    update:
+      x-sdk-resource: units.notes
+      x-sdk-method: update
+  - target: $.paths['/units/{UnitId}/photos'].post
+    description: createUnitPhoto → appfolio.units.photos.create()
+    update:
+      x-sdk-resource: units.photos
+      x-sdk-method: create
+  - target: $.paths['/units/{UnitId}/photos/{PhotoId}'].patch
+    description: updateUnitPhoto → appfolio.units.photos.update()
+    update:
+      x-sdk-resource: units.photos
+      x-sdk-method: update
+  - target: $.paths['/units/{UnitId}/photos/{PhotoId}'].delete
+    description: deleteUnitPhoto → appfolio.units.photos.delete()
+    update:
+      x-sdk-resource: units.photos
+      x-sdk-method: delete
+  - target: $.paths['/units/photos'].get
+    description: getUnitsPhotos → appfolio.units.photos.list()
+    update:
+      x-sdk-resource: units.photos
+      x-sdk-method: list
+  - target: $.paths['/unit_types'].get
+    description: getUnitTypes → appfolio.unitTypes.list()
+    update:
+      x-sdk-resource: unitTypes
+      x-sdk-method: list
+  - target: $.paths['/unit_types/photos'].get
+    description: getUnitTypesPhotos → appfolio.unitTypes.photos.list()
+    update:
+      x-sdk-resource: unitTypes.photos
+      x-sdk-method: list
+  - target: $.paths['/unit_types/marketing_photos'].get
+    description: getUnitTypesMarketingPhotos → appfolio.unitTypes.marketingPhotos.list()
+    update:
+      x-sdk-resource: unitTypes.marketingPhotos
+      x-sdk-method: list
+  - target: $.paths['/unit_types/bulk'].post
+    description: bulkCreateUnitTypes → appfolio.unitTypes.bulkCreate()
+    update:
+      x-sdk-resource: unitTypes
+      x-sdk-method: bulkCreate
+  - target: $.paths['/unit_types/{unitTypeId}'].patch
+    description: updateUnitType → appfolio.unitTypes.update()
+    update:
+      x-sdk-resource: unitTypes
+      x-sdk-method: update
+  - target: $.paths['/users'].get
+    description: getUsers → appfolio.users.list()
+    update:
+      x-sdk-resource: users
+      x-sdk-method: list
+  - target: $.paths['/vendors'].get
+    description: getVendors → appfolio.vendors.list()
+    update:
+      x-sdk-resource: vendors
+      x-sdk-method: list
+  - target: $.paths['/vendors'].post
+    description: createVendor → appfolio.vendors.create()
+    update:
+      x-sdk-resource: vendors
+      x-sdk-method: create
+  - target: $.paths['/vendors/{vendorId}'].patch
+    description: updateVendor → appfolio.vendors.update()
+    update:
+      x-sdk-resource: vendors
+      x-sdk-method: update
+  - target: $.paths['/vendors/bulk'].post
+    description: bulkCreateVendors → appfolio.vendors.bulkCreate()
+    update:
+      x-sdk-resource: vendors
+      x-sdk-method: bulkCreate
+  - target: $.paths['/vendors/notes'].get
+    description: getVendorsNotes → appfolio.vendors.notes.list()
+    update:
+      x-sdk-resource: vendors.notes
+      x-sdk-method: list
+  - target: $.paths['/vendors/{VendorId}/notes'].post
+    description: createVendorNote → appfolio.vendors.notes.create()
+    update:
+      x-sdk-resource: vendors.notes
+      x-sdk-method: create
+  - target: $.paths['/vendors/{VendorId}/notes/{Id}'].patch
+    description: updateVendorNote → appfolio.vendors.notes.update()
+    update:
+      x-sdk-resource: vendors.notes
+      x-sdk-method: update
+  - target: $.paths['/work_orders'].get
+    description: getWorkOrders → appfolio.workOrders.list()
+    update:
+      x-sdk-resource: workOrders
+      x-sdk-method: list
+  - target: $.paths['/work_orders'].post
+    description: createWorkOrder → appfolio.workOrders.create()
+    update:
+      x-sdk-resource: workOrders
+      x-sdk-method: create
+  - target: $.paths['/work_orders/attachments'].get
+    description: listWorkOrderAttachments → appfolio.workOrders.attachments.list()
+    update:
+      x-sdk-resource: workOrders.attachments
+      x-sdk-method: list
+  - target: $.paths['/work_orders/{workOrderId}'].patch
+    description: updateWorkOrder → appfolio.workOrders.update()
+    update:
+      x-sdk-resource: workOrders
+      x-sdk-method: update
+  - target: $.paths['/work_orders/{WorkOrderId}/attachments'].post
+    description: createWorkOrderAttachment → appfolio.workOrders.attachments.create()
+    update:
+      x-sdk-resource: workOrders.attachments
+      x-sdk-method: create
+  - target: $.paths['/work_orders/{WorkOrderId}/attachments/{AttachmentId}'].delete
+    description: deleteWorkOrderAttachment → appfolio.workOrders.attachments.delete()
+    update:
+      x-sdk-resource: workOrders.attachments
+      x-sdk-method: delete
+  - target: $.paths['/work_orders/notes'].get
+    description: getWorkOrdersNotes → appfolio.workOrders.notes.list()
+    update:
+      x-sdk-resource: workOrders.notes
+      x-sdk-method: list
+  - target: $.paths['/work_orders/{WorkOrderId}/notes'].post
+    description: createWorkOrderNote → appfolio.workOrders.notes.create()
+    update:
+      x-sdk-resource: workOrders.notes
+      x-sdk-method: create
+  - target: $.paths['/work_orders/{WorkOrderId}/notes/{Id}'].patch
+    description: updateWorkOrderNote → appfolio.workOrders.notes.update()
+    update:
+      x-sdk-resource: workOrders.notes
+      x-sdk-method: update

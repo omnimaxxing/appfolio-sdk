@@ -1,0 +1,84 @@
+operations:
+  getVendors:
+    summary: List vendors
+  createVendor:
+    summary: Add a new vendor
+  updateVendor:
+    summary: Change a vendor's details
+  bulkCreateVendors:
+    summary: Create several vendors in one job
+    description: Runs as an async job. Keep the job ID, since AppFolio deletes job results after 7 days.
+  getVendorsNotes:
+    summary: List vendor notes
+  createVendorNote:
+    summary: Write a note on a vendor
+  updateVendorNote:
+    summary: Edit a vendor note
+fields:
+  Tags: Labels attached to the vendor.
+  TaxpayerId: The vendor's taxpayer identification number (SSN or EIN).
+  TaxpayerName: Name the vendor is reported under for tax purposes.
+  UseCompanyNameAsTaxpayerName: Whether the company name doubles as the taxpayer name.
+  CustomFields: Custom field values set on the vendor.
+  CheckConsolidation: How this vendor's bills are grouped onto checks.
+  CheckStubBreakdown: How much bill detail the check stub lists.
+  HoldPayments: ""
+  EmailEcheckReceipt: Whether an email receipt is sent for e-check payments to this vendor.
+  PaymentTerms: Payment terms for the vendor's bills.
+  UsingEomTerms: Whether the payment terms count from the end of the month.
+  DefaultCheckMemo: Memo that defaults onto checks paid to this vendor.
+  DefaultGlAccountId: ID of the ledger account pre-selected for this vendor's charges.
+  DoNotUseForWorkOrder: Whether this vendor should be kept off work orders.
+  WorkOrderAdjustment: Discount or markup applied to this vendor's work orders; `AdjustmentType` says which.
+  AdjustmentType: Whether `WorkOrderAdjustment` is a discount or a markup.
+  Send1099: Whether a 1099 tax form is issued to this vendor.
+  CountryCode: Country of the vendor's address, as a code.
+  PhoneNumber: Deprecated; use `PhoneNumbers`.
+  PhoneNumbers: Phone numbers on file for the vendor.
+  Email: Deprecated; use `Emails`.
+  Emails: The vendor's email addresses.
+  CompanyURL: Website address of the vendor's company.
+  LiabilityInsuranceExpiration: Date the vendor's liability insurance coverage expires.
+  AutoInsuranceExpiration: Date the vendor's auto insurance coverage expires.
+  WorkersCompExpiration: Date the vendor's workers' compensation coverage expires.
+  ContractExpiration: Date the vendor's contract expires.
+  UmbrellaInsuranceExpiration: Date the vendor's umbrella insurance coverage expires.
+  CompliantStatus: ""
+  NetVendorId: ""
+  Link: ""
+  DefaultAutoAcceptWorkOrders: Whether work orders sent to this vendor are accepted automatically by default.
+  VendorPaidByACH: Whether the vendor is paid by ACH.
+  UseOnlinePayables: ""
+  BankAccountRoutingNumber: Routing number of the vendor's bank account.
+  BankAccountNumber: Number of the vendor's bank account.
+  SavingsAccount: Marks the vendor's bank account as a savings account.
+  AdditionalDetails: Extra details about the phone number.
+  Label: Kind of phone number.
+  Number: Telephone number.
+types:
+  Vendor.CustomFields:
+    CustomFieldId: "A custom field: its name, type and value."
+  Vendor.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+    Type: Data type of the custom field's value.
+    Value: The custom field's value.
+  Vendor.CustomFields.CustomFieldId.Value:
+    OptionId: ID of the selected option.
+    OptionValue: Text of the selected option.
+  VendorUpdateParams.CustomFields:
+    CustomFieldId: ""
+  VendorListFilterFields:
+    Id: Only the vendor with this ID, or any of these IDs.
+  VendorCreateResponse:
+    Id: ID of the new vendor.
+  VendorUpdateResponse:
+    Id: ID of the updated vendor.
+  VendorNote:
+    EntityId: ID of the vendor this note is attached to.
+    NoteId: Deprecated; use `Id`.
+  VendorNoteListFilterFields:
+    VendorId: Only notes attached to this vendor.
+  VendorNoteCreateResponse:
+    Id: ID of the new note.
+  VendorNoteUpdateResponse:
+    Id: ID of the updated note.

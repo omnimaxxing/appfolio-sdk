@@ -1,0 +1,102 @@
+[
+  {
+    "text": "https://api.appfolio.com/api/v0",
+    "reason": "API base URL: every client must call it."
+  },
+  {
+    "text": "https://api.appfolio.com/oauth/token",
+    "reason": "OAuth token endpoint."
+  },
+  {
+    "text": "https://api.appfolio.com/.well-known/jwks.json",
+    "reason": "Webhook signing-key endpoint."
+  },
+  {
+    "text": "1970-01-01T00:00:00Z",
+    "reason": "The epoch: the full-sync filter value (AppFolio.EPOCH)."
+  },
+  {
+    "text": "application/x-www-form-urlencoded",
+    "reason": "Media type of the token request."
+  },
+  {
+    "text": "application/json",
+    "reason": "Media type."
+  },
+  {
+    "text": "grant_type=client_credentials",
+    "reason": "OAuth 2.0 grant parameter (RFC 6749)."
+  },
+  {
+    "text": "X-JWS-Signature",
+    "reason": "Webhook signature header name."
+  },
+  {
+    "text": "X-AppFolio-Developer-ID",
+    "reason": "Request header name."
+  },
+  {
+    "text": "X-AppFolio-Database-ID",
+    "reason": "Request header name."
+  },
+  {
+    "text": "HTTP Token: Access denied.",
+    "reason": "API response text (401): hints and the mock must match it."
+  },
+  {
+    "text": "HTTP Basic: Access denied.",
+    "reason": "API response text (401, Basic Auth)."
+  },
+  {
+    "text": "Job failed to complete",
+    "reason": "API response text (job ErrorMessage)."
+  },
+  {
+    "text": "User not found.",
+    "reason": "API response text (422); a hint matches on it."
+  },
+  {
+    "text": "Vendor not found",
+    "reason": "API response text (422)."
+  },
+  {
+    "text": "Insufficient permissions to access this API",
+    "reason": "API response text (403), observed live."
+  },
+  {
+    "text": "The requested resource could not be found.",
+    "reason": "API response text (404); the mock reproduces it."
+  },
+  {
+    "text": "The request was not processed due to invalid syntax.",
+    "reason": "API response text (400); the mock reproduces it."
+  },
+  {
+    "text": "Data is currently unavailable. Please try again later.",
+    "reason": "API response text (533); the mock reproduces it."
+  },
+  {
+    "text": "At least one of the requested resources was not found",
+    "reason": "API response text (404), observed live."
+  },
+  {
+    "text": "Invalid value passed.",
+    "reason": "API response text (422), observed live."
+  },
+  {
+    "text": "must be in UUID format",
+    "reason": "API response text (422), observed live."
+  },
+  {
+    "text": "Required filter",
+    "reason": "API response text (422: 'Required filter X is missing.')."
+  },
+  {
+    "text": "https://example.com",
+    "reason": "Reserved example domain (RFC 2606)."
+  },
+  {
+    "text": "Requested Owner not found.",
+    "reason": "API response text (404 on owners.retrieve), observed live."
+  }
+]

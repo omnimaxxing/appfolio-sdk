@@ -1,0 +1,30 @@
+operations:
+  getShowings:
+    summary: List showings
+  createShowing:
+    summary: Schedule a showing
+  updateShowing:
+    summary: Change a showing
+    params:
+      showingId: ID of the showing to update.
+
+fields:
+  AssignedUserId: ID of the user the showing is assigned to.
+  LeadId: ID of the lead (prospective tenant) attending the showing.
+  UnitId: ID of the unit being shown.
+  StartAt: When the showing starts.
+  EndAt: When the showing ends.
+  Notes: Free-text notes about the showing.
+
+types:
+  Showing:
+    Status: Current state of the showing.
+  ShowingListFilterFields:
+    Id: Only the showings with these IDs.
+  ShowingCreateParams:
+    AssignedUserId: User to assign the showing to.
+    LeadId: Lead who will attend the showing.
+    UnitId: Unit to show.
+  ShowingUpdateParams:
+    AssignedUserId: User to assign the showing to.
+    Status: Status to set. Accepts fewer values than `Showing.Status` can report.

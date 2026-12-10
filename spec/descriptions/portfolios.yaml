@@ -1,0 +1,10 @@
+operations:
+  getPortfolios:
+    summary: List portfolios
+  updatePortfolio:
+    summary: Edit a portfolio
+
+fields:
+  Name: Name of the portfolio.
+  Default: Whether this is the default portfolio.
+  PropertyIds: IDs of the properties in this portfolio.

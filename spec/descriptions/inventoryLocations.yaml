@@ -1,0 +1,18 @@
+operations:
+  getInventoryLocations:
+    summary: List inventory locations
+  createInventoryLocation:
+    summary: Add an inventory location
+  updateInventoryLocation:
+    summary: Change an inventory location
+  bulkCreateInventoryLocations:
+    summary: Create several inventory locations in one async job
+
+fields:
+  Name: Name of the location.
+  Description: Description of the location.
+  PropertyId: ID of the property this location is at, when it is tied to one.
+
+types:
+  InventoryLocationListFilterFields:
+    Id: Only inventory locations with these IDs.

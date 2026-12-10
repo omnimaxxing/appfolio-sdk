@@ -1,0 +1,44 @@
+fields:
+  Id: This record's ID.
+  LastUpdatedAt: When this record last changed, in UTC.
+  LastUpdatedAtFrom: Only records changed after this moment.
+  CreatedAt: When this record was created, in UTC.
+  CreatedAtFrom: Only records created since this moment.
+  HiddenAt: When this record was hidden (archived); empty while it's active.
+  IncludeHidden: Also return hidden (archived) records, which are left out by default.
+  PropertyId: ID of the property.
+  UnitId: ID of the unit.
+  OccupancyId: ID of the occupancy, the tenancy record a tenant belongs to.
+  VendorId: ID of the vendor.
+  OwnerId: ID of the owner.
+  TenantId: ID of the tenant.
+  GlAccountId: ID of the general ledger account.
+  BankAccountId: ID of the bank account.
+  FolderId: ID of the attachment folder.
+  CustomFieldId: ID of the custom field.
+  NoteId: ID of the note.
+  ReferenceId: Your own ID for this row.
+  EntityId: ID of the record this attachment or note belongs to.
+  File: The file to upload. Pass bytes, a Blob or a File; `toFile()` turns other sources into one.
+  ContentType: The file's MIME type, such as `application/pdf`.
+  URL: Where to download the file.
+  Url: Where to download the file.
+  Body: Text of the note.
+  IsPrimary: Whether this is the primary entry of its kind (address, phone number, email).
+  IsCompany: Whether this is a company rather than an individual.
+  successful: Whether AppFolio saved this row.
+  data: The rows of this bulk request or response.
+  Address1: First line of the street address.
+  Address2: Second line of the street address (suite, apartment).
+  City: ""
+  State: ""
+  Zip: ""
+  PostalCode: ""
+  FirstName: ""
+  LastName: ""
+  CompanyName: ""
+  Email: ""
+  EmailAddress: ""
+  PhoneNumber: ""
+  Bedrooms: ""
+  Bathrooms: ""

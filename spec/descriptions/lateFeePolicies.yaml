@@ -1,0 +1,25 @@
+operations:
+  getLateFeePolicies:
+    summary: List late fee policies
+  bulkCreateLateFeePolicies:
+    summary: Create several late fee policies
+fields:
+  EligibleCharges: Which charges the policy can assess a late fee on.
+  FeeType: How the late fee is calculated.
+  FlatAmount: Late fee amount used when FeeType is Flat.
+  GracePeriodType: How the grace period before a late fee applies is measured.
+  GracePeriodValue: Size of the grace period; how it is read depends on GracePeriodType.
+  LateFeePerDay: Late fee charged per day.
+  LateFeeGraceBalance: ""
+  MaxDailyLateFeesAmount: Upper limit for the daily late fees.
+  Percentage: Fee rate used when FeeType is Percentage.
+  PolicyEffectiveOn: Date the policy takes effect.
+  PartyType: Only policies set for occupancies or only those set for properties.
+  EffectiveOnFrom: Start of the effective-date range to match.
+  OccupancyId: ID of the occupancy the policy is for.
+  PropertyId: ID of the property the policy is for.
+types:
+  LateFeePolicyListFilterFields:
+    Id: Only policies with this ID, or one of these IDs.
+    OccupancyId: Only policies for these occupancies.
+    PropertyId: Only policies for these properties.

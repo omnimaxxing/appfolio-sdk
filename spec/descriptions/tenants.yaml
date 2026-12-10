@@ -1,0 +1,83 @@
+operations:
+  getTenants:
+    summary: List tenants
+  updateTenant:
+    summary: Update a tenant's occupancy custom fields
+  bulkUpdateTenants:
+    summary: Update several tenants
+  getTenantsNotes:
+    summary: List tenant notes
+  createTenantNote:
+    summary: Create a tenant note
+  updateTenantNote:
+    summary: Update a tenant note
+fields:
+  MiddleName: ""
+  BirthDate: Date of birth.
+  SocialSecurityNumber: Social Security number.
+  Link: ""
+  CurrentRent: Rent amount currently in effect for the tenant.
+  Status: Lifecycle status of the tenant's tenancy.
+  CountryCode: Country of the address.
+  Addresses: Postal addresses for the tenant.
+  AdditionalDetails: Extra details about the phone number.
+  Label: Kind of phone number.
+  Number: Phone number value.
+  PhoneNumbers: Phone numbers for the tenant.
+  Emails: Email addresses for the tenant.
+  MoveInOn: Move-in date.
+  MoveOutOn: Move-out date.
+  OccupancyCustomFields: Custom field values on the tenant's occupancy.
+  CustomFieldId: Details of one custom field, with its name, data type and value.
+  Name: Name of the pet.
+  Type: Kind of animal.
+  Value: The value stored in the custom field.
+  OptionId: ID of the option chosen for the field.
+  OptionValue: Value of the option chosen for the field.
+  RentalApplicationId: ID of the rental application tied to this tenant.
+  TenantType: The tenant's role in the tenancy.
+  PrimaryTenant: Whether this is the primary tenant of the occupancy.
+  LastLeaseRenewal: Date the lease was last renewed.
+  LeaseSignedDate: Date the lease was signed.
+  LeaseStartDate: Date the lease term starts.
+  LeaseEndDate: Date the lease term ends.
+  IsMonthlyLease: Whether the tenant rents month by month rather than for a fixed term.
+  NextRentIncrease: ""
+  Weight: Weight of the pet.
+  Age: Age of the pet.
+  Make: Vehicle manufacturer.
+  Model: Vehicle model.
+  Color: Vehicle color.
+  LicensePlate: Vehicle license plate number.
+  Year: Year of the vehicle.
+  PermitNumber: Permit number for the vehicle.
+  Pets: Pets on file for the tenant.
+  Vehicles: Vehicles on file for the tenant.
+  Tags: Labels attached to the tenant.
+  IncludeUnassigned: Also return unassigned tenants, which are left out by default.
+  MoveInOnFrom: Lower bound of the move-in dates to match.
+  MoveInOnTo: Upper bound of the move-in dates to match.
+  MoveOutOnFrom: Lower bound of the move-out dates to match.
+  MoveOutOnTo: Upper bound of the move-out dates to match.
+  TenantId: Only notes for this tenant.
+  EntityId: ID of the tenant the note belongs to.
+types:
+  Tenant.OccupancyCustomFields.CustomFieldId:
+    Name: Name of the custom field.
+    Type: Data type of the custom field.
+  TenantListFilterFields:
+    Id: Only tenants with this ID, or one of these IDs.
+    OccupancyId: Only tenants with these occupancy IDs.
+    PropertyId: Only tenants at these properties.
+    UnitId: Only tenants in these units.
+    Status: Only tenants with one of these statuses.
+  TenantUpdateParams.OccupancyCustomFields:
+    CustomFieldId: ""
+  TenantUpdateResponse:
+    Id: ID of the tenant that was updated.
+  TenantBulkUpdateParams.Data:
+    Id: ID of the tenant to update.
+  TenantNoteCreateResponse:
+    Id: ID of the note that was created.
+  TenantNoteUpdateResponse:
+    Id: ID of the note that was updated.

@@ -1,0 +1,120 @@
+operations:
+  getRentalApplications:
+    summary: List rental applications
+  updateRentalApplication:
+    summary: Change a rental application's status
+  getRentalApplicationsNotes:
+    summary: List notes on rental applications
+  createRentalApplicationNote:
+    summary: Write a note on a rental application
+  updateRentalApplicationNote:
+    summary: Edit a rental application note
+  createRentalApplicationAttachment:
+    summary: Upload a file to a rental application
+fields:
+  RequestedBackgroundReport: ""
+  HasHousingVoucher: True when the application involves a housing voucher.
+  AgreedToTerms: True once the applicant accepted the terms.
+  ScreeningSubmissions: Screening requests submitted for this application.
+  ScreeningId: ID of the screening.
+  RequestedById: ID of the person who requested the screening.
+  CampaignId: ""
+  GroupId: ID of the rental application group this application is part of.
+  LeadId: ID of the lead this application came from.
+  Deposit: ""
+  ListedMarketRent: ""
+  ListedRent: Rent shown in the unit's listing.
+  Origin: Where the application originated.
+  Status: Where the application stands in the review process.
+  StatusReason: Reason for the status change.
+  StatusChangedAt: When the status last changed, in UTC.
+  SubmittedAt: When the applicant submitted the application, in UTC.
+  DesiredMoveInDate: Move-in date the applicant asked for.
+  Dependents: Dependents listed on the application.
+  Birthdate: Dependent's date of birth.
+  RelationshipToHead: Dependent's relationship to the head of household.
+  Vehicles: Vehicles listed on the application.
+  Make: Vehicle manufacturer.
+  Model: Vehicle model.
+  Color: Vehicle color.
+  LicensePlate: License plate number.
+  Year: Model year of the vehicle.
+  Applicant: The person this application is for.
+  MiddleName: ""
+  Salutation: Honorific placed before the name (Mr., Dr. and similar).
+  Suffix: Ending placed after the last name (Jr., III and similar).
+  NoMiddleName: Flag for a person who goes without a middle name.
+  IsPrimaryTenant: Whether this applicant is marked as the primary tenant.
+  DateOfBirth: Applicant's date of birth.
+  TaxPayerId: Applicant's taxpayer identification number.
+  DriversLicenseNumber: Number on the applicant's driving license.
+  DriversLicenseState: State that issued the driver's license.
+  Pets: Pets listed for this applicant.
+  Name: Pet's name.
+  Weight: Pet's weight.
+  Age: Pet's age.
+  AdditionalIncomes: Other income sources the applicant lists.
+  MonthlyIncome: Monthly amount from this source.
+  Source: Where the income comes from.
+  PrimaryEmail: Deprecated; use `Emails` instead.
+  PrimaryPhoneNumber: Deprecated; use `PhoneNumbers` instead.
+  Emails: Email addresses for the applicant.
+  PhoneNumbers: Phone numbers for the applicant.
+  Label: Kind of phone number.
+  Number: Telephone number itself.
+  AdditionalDetails: Extra detail about the number.
+  CountryCode: ""
+  ResidentialHistory: Places the applicant has lived, past and present.
+  Current: True for the residence the applicant lives in now.
+  ManagerName: ""
+  ManagerPhoneNumber: ""
+  ManagerEmailAddress: ""
+  MonthlyRent: Rent paid per month there.
+  OccupancyType: How the applicant occupied the residence.
+  ResidedFrom: Date the applicant moved in.
+  ResidedTo: Date the applicant moved out.
+  ReasonForLeaving: Why the applicant left this residence.
+  Questionnaire: Questions asked on the application, with the applicant's answers.
+  Question: Text of the question.
+  Answer: The applicant's answer.
+  Description: ""
+  EmergencyContact: Person to contact in an emergency.
+  FullName: ""
+  Relationship: Their relationship to the applicant.
+  EmploymentHistory: Applicant's employers, past and present.
+  EmployerName: ""
+  EmployerPhoneNumber: ""
+  SupervisorName: ""
+  SupervisorTitle: ""
+  SupervisorEmailAddress: ""
+  PositionHeld: Applicant's job title at this employer.
+  MonthlySalary: Salary per month at this job.
+  YearsWorked: Years the applicant has worked there.
+  PersonalReferences: Personal references the applicant provides.
+types:
+  RentalApplication.ScreeningSubmission:
+    SubmittedAt: When the screening request was submitted, in UTC.
+  RentalApplication.Applicant:
+    Type: Role this person has on the application.
+  RentalApplication.Applicant.Pet:
+    Type: Kind of pet, such as a dog or cat.
+  RentalApplication.Applicant.ResidentialHistory:
+    Address: Address of the residence.
+  RentalApplication.Applicant.EmergencyContact:
+    Address: Address of the emergency contact.
+  RentalApplication.Applicant.PersonalReference:
+    Address: Address of the reference.
+  RentalApplicationUpdateParams:
+    Status: Status to move the application to.
+  RentalApplicationListFilterFields:
+    Id: Only applications with these IDs.
+    PropertyId: Only applications for these properties.
+    UnitId: Only applications for these units.
+    GroupId: Only applications in these application groups.
+    LeadId: Only applications that came from these leads.
+    ScreeningId: Only applications linked to these screenings.
+    SubmittedAtFrom: ""
+  RentalApplicationNoteListFilterFields:
+    RentalApplicationId: Only notes on this rental application.
+  RentalApplicationNote:
+    EntityId: ID of the record this note is on.

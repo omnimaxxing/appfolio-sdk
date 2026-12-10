@@ -1,0 +1,44 @@
+operations:
+  getListings:
+    summary: List rental listings
+fields:
+  AcceptingApplications: "Deprecated: whether the listing is accepting rental applications."
+  AdvertisedRent: "Deprecated: the advertised rent."
+  ApplicationFee: Fee charged to submit a rental application.
+  ApplicationURL: URL of the online rental application.
+  AvailableOn: Date the unit becomes available to rent.
+  CatsAllowed: Whether cats are allowed.
+  Deposit: ""
+  DogPolicy: Which dogs are allowed, if any.
+  Email: Contact email for the listing.
+  PhoneNumber: Contact phone number for the listing.
+  HighAdvertisedRent: High end of the advertised rent range.
+  LowAdvertisedRent: Low end of the advertised rent range.
+  IsCampaign: ""
+  ListedRent: Asking rent for the listing.
+  MarketingTitle: Marketing headline for the unit.
+  MarketingDescription: Marketing text describing the unit.
+  PropertyMarketingTitle: Marketing headline for the property.
+  PropertyMarketingDescription: Marketing text describing the property.
+  PostedToWebsite: Whether the listing is posted to the website.
+  RequiredFees: Fees that come with renting the unit, each marked mandatory or optional.
+  FeeType: Kind of fee being charged.
+  FeeTypeGrouping: Group that the fee's type belongs to.
+  Amount: Amount of the fee.
+  AmountType: How the fee amount is determined.
+  OneTimeTiming: Stage of the rental process when a one-time fee applies.
+  RecurringFrequency: Billing interval for a repeating fee.
+  Refundable: Whether the fee can be given back to the renter.
+  Required: Whether the fee is mandatory or optional.
+  SquareFeet: Size of the unit, measured in square feet.
+  UnitAmenities: ""
+  UnitPhotos: Photos of the unit.
+  ThumbnailUrl: Where to download a smaller version of the photo.
+  UnitType: Name of the unit's type.
+  UnitTypeId: ID of the unit's type.
+  UtilitiesIncluded: Utilities included in the rent.
+  YouTubeURL: Link to a YouTube video for the listing.
+types:
+  ListingListFilterFields:
+    PostedToWebsite: Only listings with this posted-to-website setting.
+    PropertyId: Only listings for these properties.

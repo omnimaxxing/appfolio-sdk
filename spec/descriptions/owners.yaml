@@ -1,0 +1,112 @@
+operations:
+  getOwners:
+    summary: List owners
+    description: Hidden (archived) owners are left out unless you set the `IncludeHidden` filter.
+  getOwner:
+    summary: Get one owner
+    params:
+      ownerId: ID of the owner.
+  createOwner:
+    summary: Add a new owner
+  updateOwner:
+    summary: Update an owner
+    params:
+      ownerId: ID of the owner to update.
+  bulkCreateOwners:
+    summary: Create several owners
+  listOwnerAttachments:
+    summary: List owner attachments
+  createOwnerAttachment:
+    summary: Attach a file to an owner
+    params:
+      OwnerId: ID of the owner the file is attached to.
+  getOwnersNotes:
+    summary: List owner notes
+  createOwnerNote:
+    summary: Write a note on an owner
+    params:
+      OwnerId: ID of the owner the note is added to.
+  updateOwnerNote:
+    summary: Edit an owner note
+    params:
+      OwnerId: ID of the owner the note belongs to.
+      Id: ID of the note to edit.
+fields:
+  CustomFields: Custom field values set on this owner.
+  Email: "Deprecated: use `Emails`."
+  Emails: Email addresses on file for the owner.
+  PhoneNumber: "Deprecated: use `PhoneNumbers`."
+  PhoneNumbers: Phone numbers on file for the owner.
+  Addresses: Addresses on file for the owner.
+  AdditionalDetails: Free text with extra detail about the number.
+  Label: What kind of phone number this is.
+  Number: ""
+  CountryCode: Country code of the address.
+  EmailEcheckReceipt: Whether an e-check receipt is emailed to the owner.
+  HoldPayments: Whether payments to this owner are on hold.
+  Link: ""
+  MaintenanceNotes: Free-text maintenance notes kept on the owner.
+  Tags: Tag labels attached to the owner.
+  UseAlternatePayee: Whether payments go to the alternate payee instead of the owner.
+  AlternatePayeeName: Name of the alternate payee, who is paid in place of the owner.
+  AlternatePaymentAddress1: First line of the alternate payee's address.
+  AlternatePaymentAddress2: Second line of the alternate payee's address.
+  AlternatePaymentCity: City of the alternate payee's address.
+  AlternatePaymentState: State of the alternate payee's address.
+  AlternatePaymentPostalCode: Postal code of the alternate payee's address.
+  AlternatePaymentCountryCode: The alternate payee's country, as a code.
+  Send1099: Whether a 1099 is sent to this owner.
+  OwnerConsentedToReceiveElectronic1099: Whether the owner agreed to receive the 1099 electronically.
+  Sending1099Preference: ""
+  OwnerPaidByACH: Whether the owner is paid by ACH bank transfer.
+  UseOnlinePayables: ""
+  BankAccountRoutingNumber: Routing number of the bank account the owner is paid into.
+  BankAccountNumber: Number of the bank account the owner is paid into.
+  SavingsAccount: Marks the owner's bank account as a savings account.
+  TaxpayerName: Name the owner is reported under for tax purposes.
+  TaxpayerId: Taxpayer identification number used for the owner's tax reporting.
+  SharedWithOwners: Whether the file is shared with owners.
+types:
+  Owner:
+    Address1: "First street-address line. Deprecated: use `Addresses`."
+    Address2: "Second street-address line. Deprecated: use `Addresses`."
+    City: "Deprecated: use `Addresses`."
+    State: "Deprecated: use `Addresses`."
+    Zip: "Deprecated: use `Addresses` (`PostalCode`)."
+    CountryCode: "Deprecated: use `Addresses`."
+  OwnerCreateParams:
+    Address1: "First street-address line. Deprecated: use `Addresses`."
+    Address2: "Second street-address line. Deprecated: use `Addresses`."
+    City: "Deprecated: use `Addresses`."
+    State: "Deprecated: use `Addresses`."
+    Zip: "Deprecated: use `Addresses` (`PostalCode`)."
+    CountryCode: "Deprecated: use `Addresses`."
+  OwnerUpdateParams:
+    Address1: "First street-address line. Deprecated: use `Addresses`."
+    Address2: "Second street-address line. Deprecated: use `Addresses`."
+    City: "Deprecated: use `Addresses`."
+    State: "Deprecated: use `Addresses`."
+    Zip: "Deprecated: use `Addresses` (`PostalCode`)."
+    CountryCode: "Deprecated: use `Addresses`."
+  Owner.CustomFields.CustomFieldId:
+    Name: Name of the custom field.
+    Type: Data type of the custom field.
+    Value: The value this owner has for the custom field.
+  Owner.CustomFields.CustomFieldId.Value:
+    OptionId: ID of the selected option, for choice-type custom fields.
+    OptionValue: ""
+  OwnerAttachment:
+    Name: Name of the attachment.
+  OwnerNote:
+    EntityId: ID of the owner the note belongs to.
+    NoteId: "Deprecated: use `Id`."
+  OwnerListFilterFields:
+    PropertyId: Only owners linked to these properties.
+  OwnerAttachmentListFilterFields:
+    OwnerId: Only attachments of this owner.
+  OwnerNoteListFilterFields:
+    OwnerId: Only notes on this owner.
+  OwnerUpdateParams.CustomFields:
+    CustomFieldId: ""
+  Owner.CustomFields:
+    CustomFieldId: "One custom field: its name, type and value."

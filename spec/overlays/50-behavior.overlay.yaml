@@ -1,0 +1,276 @@
+overlay: 1.0.0
+info:
+  title: Rate classes, concurrency, async jobs, idempotency, retrieve helpers
+  version: 2026-12-09
+actions:
+  - target: $.paths[*].post
+    description: "Every POST accepts an Idempotency-Key (spec info.description: POST/PATCH/PUT only)."
+    update:
+      x-sdk-idempotent: true
+  - target: $.paths[*].patch
+    description: "Every PATCH accepts an Idempotency-Key (spec info.description: POST/PATCH/PUT only)."
+    update:
+      x-sdk-idempotent: true
+  - target: $.paths[*].put
+    description: "Every PUT accepts an Idempotency-Key (spec info.description: POST/PATCH/PUT only)."
+    update:
+      x-sdk-idempotent: true
+  - target: $.paths['/gl_details'].get
+    description: "gl_details: 5 requests / 15s (spec info.description). Concurrency 1: 6 concurrent partitions produced 64 × 429 in 90s (live 2026-08-27, earlier live testing)."
+    update:
+      x-sdk-rate-class: gl_details
+      x-sdk-concurrency: 1
+  - target: $.paths['/jobs'].get
+    description: "jobs: 5 requests / 15s (spec info.description)."
+    update:
+      x-sdk-rate-class: jobs
+  - target: $.paths['/bills/bulk/async'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/charges/bulk/async'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/corporate/gl_accounts/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/folders/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/gl_accounts/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/inspections/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/inventories/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/inventory_locations/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/journal_entries/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/late_fee_policies/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/leases/renewal_pricings/bulk'].put
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/owners/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/properties/amenity_pricings/bulk'].put
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/recurring_charges/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/tenants/bulk'].patch
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/units/bulk'].patch
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/units/pricing_matrices/bulk/async'].put
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/unit_types/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/vendors/bulk'].post
+    description: "Returns 202 { JobId }: results arrive via GET /jobs."
+    update:
+      x-sdk-async-job:
+        resultSchema: "#/components/schemas/Job"
+  - target: $.paths['/bank_accounts'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/bills'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden bills and every approval status (extraction code sends ApprovalStatus=All, earlier production code) so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+          ApprovalStatus: All
+  - target: $.paths['/ca/homeowners'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/ca/renters'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/charges'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/ca/associations'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/corporate_entities'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+  - target: $.paths['/delinquent_charges'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/inventories'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+  - target: $.paths['/inventory_locations'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/jobs'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/journal_entries'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/late_fee_policies'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/leads'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/leases'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[LeaseId]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: LeaseId
+  - target: $.paths['/owner_groups'].get
+    description: >-
+      No single-record GET exists. The endpoint requires LastUpdatedAtFrom even when filtering by Id, so retrieve(id)
+      sends filters[Id]=id together with LastUpdatedAtFrom at the epoch (matches every record).
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          LastUpdatedAtFrom: "1970-01-01T00:00:00Z"
+  - target: $.paths['/portfolios'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/properties'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+  - target: $.paths['/property_groups'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/purchase_orders'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/rental_applications'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/showings'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/tenants'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+          IncludeUnassigned: true
+  - target: $.paths['/units'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+  - target: $.paths['/unit_types'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+  - target: $.paths['/vendors'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id and includes hidden/unassigned records so an ID lookup never misses.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id
+        extraFilters:
+          IncludeHidden: true
+  - target: $.paths['/work_orders'].get
+    description: No single-record GET exists; retrieve(id) lists with filters[Id]=id.
+    update:
+      x-sdk-retrievable-by:
+        filter: Id

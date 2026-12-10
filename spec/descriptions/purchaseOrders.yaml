@@ -1,0 +1,32 @@
+operations:
+  getPurchaseOrders:
+    summary: List purchase orders
+  createPurchaseOrder:
+    summary: Create a purchase order
+  updatePurchaseOrder:
+    summary: Change a purchase order
+fields:
+  Number: The purchase order's readable number (the ID is a UUID).
+  CreatedOn: When the purchase order was created, in UTC.
+  VendorId: ID of the vendor on the purchase order.
+  ApprovalStatus: Where the purchase order stands in the approval process.
+  Completed: Whether the purchase order is marked as completed.
+  Canceled: Whether the purchase order was canceled.
+  LineItems: The items on the purchase order.
+  Description: What the line item is.
+  ItemAmount: ""
+  Quantity: Number of units ordered.
+  TaxAmount: Tax charged on the line item.
+  ShippingAmount: Shipping charged on the line item.
+types:
+  PurchaseOrder.LineItem:
+    Id: ID of the line item.
+    ItemAmount: ""
+  PurchaseOrderCreateParams.LineItem:
+    Id: ""
+  PurchaseOrderUpdateParams.LineItem:
+    Id: ""
+  PurchaseOrderListFilterFields:
+    Id: Only purchase orders with these IDs.
+    Approved: ""
+    Canceled: ""

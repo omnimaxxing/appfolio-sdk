@@ -1,0 +1,22 @@
+operations:
+  getGlAccounts:
+    summary: List general ledger accounts
+  bulkCreateGlAccounts:
+    summary: Create several general ledger accounts
+fields:
+  IsCorporateAccount: ""
+  AccountName: ""
+  AccountType: ""
+  AvailableTo: Which kinds of books the account can be used in.
+  FundAccount: ""
+  Name: Name of the account.
+  Number: Account number in the chart of accounts.
+  Type: Account category in the chart of accounts, such as asset, liability or income.
+  OffsetAccountId: ""
+  ParentGlAccountId: ID of the parent account, when this account sits under another.
+  PropertyIds: IDs of the properties this account is linked to.
+types:
+  GlAccountListFilters:
+    AvailableTo: Only accounts available in this kind of books.
+    IsCorporateAccount: Narrows the list by whether the account is a corporate account.
+    PropertyId: Only accounts linked to these properties; several IDs allowed.

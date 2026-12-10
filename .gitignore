@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+spec/observed/raw/
+.DS_Store
+*.log
+*.tsbuildinfo
+.next/
+coverage/
+packages/appfolio/.docs-check/
+
+# Private material lives in the companion repo appfolio-sdk-private (see CLAUDE.md). Never commit it here.
+spec/CURRENT
+spec/snapshots/
+spec/build/
+spec/diffs/
+spec/observed/
+reference/
+PLAN.md
+PROGRESS.md
+evals/runs/

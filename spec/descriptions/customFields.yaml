@@ -1,0 +1,16 @@
+operations:
+  getCustomFields:
+    summary: List custom fields
+    description: Returns the field definitions; the values live on the records themselves, such as `Property.CustomFields`.
+
+fields:
+  Name: Name of the custom field.
+  EntityType: Type of record the custom field is defined for.
+  EntitySubType: ""
+  Instruction: ""
+  DefaultValue: Value the field starts with when none is entered, as text.
+  Required: Whether a value must be entered for this field.
+  Type: Kind of value the field holds.
+  Options: Choices available for selection, for choice-type fields.
+  OptionId: ID of this option.
+  OptionValue: Text of this option.

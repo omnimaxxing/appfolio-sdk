@@ -1,0 +1,78 @@
+overlay: 1.0.0
+info:
+  title: Endpoint-specific documentation notes (rendered into TSDoc and api.md)
+  version: 2026-12-09
+actions:
+  - target: $.paths['/gl_details'].get
+    description: Notes from live verification (earlier live testing, 2026-08-27/28).
+    update:
+      x-sdk-notes:
+        - "`AccountingBasis` defaults to `Cash`. Pass `AccountingBasis: 'Accrual'` for accrual books."
+        - 'Dates come back as `MM/DD/YYYY` and amounts as strings with thousands separators (`"1,234.56"`). Use `parseAppFolioDate()` and `parseAmountCents()`.'
+        - Returns no rows for archived (hidden) properties, even when queried by ID. Historical GL for sold properties is not available through this API.
+        - "`PropertyId` accepts many IDs; the SDK splits lists longer than 300 into several requests. This endpoint is throttled hard: the SDK runs it one request at a time."
+        - "`DateFrom` and `DateTo` are both inclusive: `DateFrom = DateTo = day` returns that day's rows (live 2026-12-09)."
+  - target: $.paths['/bills'].get
+    description: Extraction code that needs every bill sends ApprovalStatus=All (earlier production code); the default is undocumented.
+    update:
+      x-sdk-notes:
+        - "Pass `ApprovalStatus: 'All'` to include bills in every approval state. The default when omitted is undocumented (in a database without bill approvals, every bill has `ApprovalStatus: null` and is returned either way; live 2026-12-09)."
+        - "Pass `IncludeHidden: true` to include bills on hidden properties."
+  - target: $.paths['/bills/attachments'].get
+    description: >-
+      Developer Space offers the Bill Attachments scope only as Create Only (File, BillId), even with Full Access; the
+      list answered 403 for a real bill ID (live 2026-12-09; Developer Space 2026-12-10).
+    update:
+      x-sdk-notes:
+        - "Developer Space grants Bill Attachments only as *create*, so this list answers 403: keep the `Id` that `bills.attachments.create()` returns."
+  - target: $.paths['/tenants'].get
+    description: Hidden and unassigned tenants are excluded by default (live 2026-08-27).
+    update:
+      x-sdk-notes:
+        - "Pass `IncludeHidden: true` and `IncludeUnassigned: true` to get every tenant."
+  - target: $.paths['/jobs'].get
+    description: Point at the higher-level helpers.
+    update:
+      x-sdk-notes:
+        - Prefer `job.wait()` on the object returned by an async bulk method, or `appfolio.jobs.wait(jobId)` to resume from a stored ID.
+        - Job results are kept for 7 days. After that this endpoint returns an empty `data` array, the same as for an unknown ID.
+  - target: $.paths['/bills/bulk'].post
+    description: Deprecated in the spec; point at the replacement.
+    update:
+      x-sdk-replacement: bills.bulkCreateAsync
+  - target: $.paths['/charges/bulk'].post
+    description: Deprecated in the spec; point at the replacement.
+    update:
+      x-sdk-replacement: charges.bulkCreateAsync
+  - target: $.paths['/units/pricing_matrices/bulk'].put
+    description: Deprecated in the spec; point at the replacement.
+    update:
+      x-sdk-replacement: units.pricingMatrices.bulkPutAsync
+  - target: $.paths['/leases'].get
+    description: 403 with Basic credentials (live 2026-08-27); response envelope corrected but unverified.
+    update:
+      x-sdk-notes:
+        - This endpoint returned 403 for some credentials. Lease dates are also available on tenants (`LeaseStartDate`, `LeaseEndDate`).
+  - target: $.paths['/corporate_entities'].get
+    description: 403 with Basic credentials (live 2026-08-27).
+    update:
+      x-sdk-notes:
+        - This endpoint returned 403 for some credentials; check your credential's scopes with `appfolio-sdk doctor`.
+  - target: $.paths['/inventory_locations'].get
+    description: 403 with Basic credentials (live 2026-08-27).
+    update:
+      x-sdk-notes:
+        - This endpoint returned 403 for some credentials; check your credential's scopes with `appfolio-sdk doctor`.
+  - target: $.paths['/properties/marketing_photos'].get
+    description: earlier production code.
+    update:
+      x-sdk-notes:
+        - Marketing photos exist for multi-family properties only; single-family properties return nothing.
+  - target: $.paths.*.get.parameters[?(@.name=='filters')].schema.properties.LastUpdatedAtFrom
+    description: >-
+      Live 2026-12-09 on vendors (live observation, 2026-12-09): with the filter at a record's own
+      LastUpdatedAt the record is not returned; one second earlier it is; Z and -06:00 offsets are both honored.
+    update:
+      x-sdk-note: >-
+        Exclusive to the second: a record whose `LastUpdatedAt` equals this value is not returned (one second earlier
+        is). For incremental sync use `syncCursor()`, or subtract a second from the newest `LastUpdatedAt` you saw.

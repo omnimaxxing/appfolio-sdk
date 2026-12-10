@@ -1,0 +1,288 @@
+overlay: 1.0.0
+info:
+  title: Corrections to the spec, each with evidence
+  version: 2026-12-09
+actions:
+  # ---------------------------------------------------------------- gl_details
+  - target: $.paths['/gl_details'].get
+    description: >-
+      PropertyId is required in practice: without it the API returns 422 "Required filter PropertyId is missing."
+      (live 2026-08-27, earlier production code). The spec's exception (PropertyId may be omitted when
+      LastUpdatedOnFrom and LastUpdatedOnTo are both given and span 2 days or less) was added 2025-04-14 (changelog)
+      and has not been tested live, so it stays as an alternative group. Page size is 1,500 and an explicit page[size]
+      is rejected (live 2026-08-27, manifest.py:128-129).
+    update:
+      x-sdk-required-filters:
+        - [DateFrom, DateTo, PropertyId]
+        - [DateFrom, DateTo, LastUpdatedOnFrom, LastUpdatedOnTo]
+      x-sdk-pagination:
+        style: next_page_path
+        defaultSize: 1500
+        sizeSettable: false
+  - target: $.components.schemas.GlDetail.properties.Date.format
+    description: gl_details returns dates as MM/DD/YYYY, not ISO dates (live 2026-08-27, manifest.py:142).
+    remove: true
+  - target: $.components.schemas.GlDetail.properties.Date
+    description: gl_details returns dates as MM/DD/YYYY (live 2026-08-27, manifest.py:142).
+    update:
+      x-sdk-wire-format: MM/DD/YYYY
+      example: 08/27/2026
+  - target: $.components.schemas.GlDetail.properties.Credit
+    description: gl_details amounts carry thousands separators, e.g. "1,234.56" (live 2026-08-27, manifest.py:142).
+    update:
+      x-sdk-wire-format: amount-with-separators
+  - target: $.components.schemas.GlDetail.properties.Debit
+    description: gl_details amounts carry thousands separators, e.g. "1,234.56" (live 2026-08-27, manifest.py:142).
+    update:
+      x-sdk-wire-format: amount-with-separators
+
+  # ---------------------------------------------------------------- required filters missing from the spec
+  - target: $.paths['/payables'].get
+    description: >-
+      /payables needs CreatedAt as its "since" filter to satisfy the mandatory-filter rule (live 2026-08-27,
+      earlier production code and earlier live testing).
+    update:
+      x-sdk-required-filters:
+        - [CreatedAt]
+
+  # ---------------------------------------------------------------- response envelopes
+  - target: $.paths['/leases'].get.responses['200'].content['application/json'].schema
+    description: >-
+      The spec declares a single Lease as the 200 body of a list endpoint. Every other list returns
+      { data, next_page_path }, and the lab client notes this endpoint's envelope as non-standard
+      (earlier production code). Replaced with the standard envelope; unverified until live probes.
+    remove: true
+  - target: $.paths['/leases'].get.responses['200'].content['application/json']
+    description: Standard list envelope (see previous action). Unverified.
+    update:
+      schema:
+        type: object
+        x-sdk-unverified: true
+        properties:
+          data:
+            type: array
+            items:
+              $ref: "#/components/schemas/Lease"
+          next_page_path:
+            type: string
+            nullable: true
+            x-sdk-description: Path of the next page to fetch, or `null` after the last one.
+  - target: $.paths['/leases/renewal_pricings'].get.responses['200'].content['application/json'].schema
+    description: Same envelope problem as /leases (earlier production code). Unverified.
+    remove: true
+  - target: $.paths['/leases/renewal_pricings'].get.responses['200'].content['application/json']
+    description: Standard list envelope. Unverified.
+    update:
+      schema:
+        type: object
+        x-sdk-unverified: true
+        properties:
+          data:
+            type: array
+            items:
+              $ref: "#/components/schemas/RenewalPricing"
+          next_page_path:
+            type: string
+            nullable: true
+            x-sdk-description: Path of the next page to fetch, or `null` after the last one.
+
+  # ---------------------------------------------------------------- write responses
+  - target: $.paths['/bills'].post.responses['201'].content['application/json'].schema.properties
+    description: >-
+      POST /bills returns { Id, Number } in production; the spec documents only Id (production bill-creation
+      client, appfolio-client.ts:38-41).
+    update:
+      Number:
+        type: string
+        x-sdk-description: The bill number AppFolio assigned. Not in AppFolio's spec; observed in production.
+
+  # ---------------------------------------------------------------- multipart uploads
+  - target: $.paths[*].post.requestBody.content['multipart/form-data'].schema
+    description: >-
+      The spec types File as a string ("Filename.file-extension"). Production code uploads binary multipart with the
+      form field named File and lets fetch set the boundary (production bill-creation client, appfolio-client.ts:120-130).
+      Applied to every multipart endpoint; to be re-verified with live writes on the practice database.
+    update:
+      required: [File]
+      properties:
+        File:
+          format: binary
+          x-sdk-description: The file to upload, sent as a binary multipart part named `File`.
+
+  # ---------------------------------------------------------------- bulk bodies need `data`
+  # Every bulk body is `{ data: [...] }`, but only PUT /leases/renewal_pricings/bulk declares `data` required
+  # (spec 2026-12-09). A bulk request without `data` has nothing to do, so the rest are aligned with it.
+  - target: $.paths['/bank_accounts/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/bills/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/bills/bulk/async'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/charges/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/charges/bulk/async'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/corporate/gl_accounts/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/folders/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/gl_accounts/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/inspections/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/inventories/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/inventory_locations/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/journal_entries/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/late_fee_policies/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/owners/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/properties/amenity_pricings/bulk'].put.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/properties/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/recurring_charges/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/tenants/bulk'].patch.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/unit_types/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/units/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/units/bulk'].patch.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/units/pricing_matrices/bulk'].put.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/units/pricing_matrices/bulk/async'].put.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+  - target: $.paths['/vendors/bulk'].post.requestBody.content['application/json'].schema
+    description: Bulk bodies require data, as PUT /leases/renewal_pricings/bulk already declares (spec 2026-12-09).
+    update:
+      required: [data]
+
+  # ---------------------------------------------------------------- live observations 2026-12-09 (production, read-only)
+  # Evidence: live observation, 2026-12-09 (structure only) and REPORT.md.
+  - target: $.components.schemas.Property
+    description: >-
+      Response-only overrides (Property.Base is also used by request bodies, which are not yet verified).
+      NsfFee arrives as a string (25/25 rows); ManagementStartDate and CurrentManagementFeePolicy.StartDate are
+      YYYY-MM-DD dates, not date-times (live observation, 2026-12-09).
+    update:
+      properties:
+        NsfFee:
+          type: string
+          format: decimal
+          x-sdk-description: Fee this property charges for a returned (NSF) payment, as a decimal string.
+        ManagementStartDate:
+          type: string
+          format: date
+          x-sdk-description: Date management of this property started (`YYYY-MM-DD`).
+        CurrentManagementFeePolicy:
+          allOf:
+            - $ref: "#/components/schemas/CurrentManagementFeePolicy"
+          properties:
+            StartDate:
+              type: string
+              format: date
+              x-sdk-description: Date this fee policy takes effect (`YYYY-MM-DD`; always the 1st of its month).
+  - target: $.components.schemas.RecurringCharge.properties.Amount
+    description: Amount arrives as a string, 14/14 rows (live observation, 2026-12-09).
+    update:
+      type: string
+      format: decimal
+      example: "2345.00"
+  - target: $.components.schemas.Tenant.properties.CurrentRent
+    description: CurrentRent arrives as a string, 25/25 rows (live observation, 2026-12-09).
+    update:
+      type: string
+      format: decimal
+      example: "1750.00"
+  - target: $.components.schemas.Unit.properties.Amenities.items.properties.Price
+    description: Amenity Price arrives as a string, 328/328 values (live observation, 2026-12-09).
+    update:
+      type: string
+      format: decimal
+  - target: $.components.schemas.Vendor.properties.WorkOrderAdjustment
+    description: WorkOrderAdjustment arrives as a string, 25/25 rows (live observation, 2026-12-09).
+    update:
+      type: string
+      format: decimal
+      example: "0.00"
+  - target: $.components.schemas['Bill.List'].properties
+    description: Reference is returned on listed bills but missing from the spec (live observation, 2026-12-09).
+    update:
+      Reference:
+        type: string
+        x-sdk-description: The bill's reference (typically the vendor invoice number). Returned by the API; not in AppFolio's spec.
+  - target: $.components.schemas.Payable.properties.CheckNumber.format
+    description: CheckNumber is not a UUID; it holds check numbers and free text (live observation, 2026-12-09).
+    remove: true
+  - target: $.components.schemas['Payables.LineItems'].items.properties
+    description: PayerName is returned on payable line items but missing from the spec (live observation, 2026-12-09).
+    update:
+      PayerName:
+        type: string
+        x-sdk-description: The payer's name. Returned by the API; not in AppFolio's spec.
+  - target: $.components.schemas.PayerAddress.properties
+    description: IsPrimary is returned on payer addresses but missing from the spec (live observation, 2026-12-09).
+    update:
+      IsPrimary:
+        type: boolean
+        x-sdk-description: Whether this is the payer's primary address. Returned by the API; not in AppFolio's spec.
+  - target: $.components.schemas.PayerAddress.properties.PostalCode.format
+    description: PostalCode is declared format date but holds ZIP codes such as 99999-9999 (live observation, 2026-12-09).
+    remove: true
+  - target: $.components.schemas['WorkOrder.BillableItems'].items.properties.Quantity.format
+    description: >-
+      A billable item's quantity can't be a UUID; the spec's uuid format here is a typo (found while writing our own
+      descriptions, 2026-12-10).
+    remove: true
