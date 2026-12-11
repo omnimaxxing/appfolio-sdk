@@ -101,6 +101,8 @@ export interface WebhookVerifierOptions {
   fetch?: typeof fetch;
   /** How long fetched keys are trusted before a refresh, in seconds. Default 3,600. */
   keyCacheSeconds?: number;
+  /** Give up fetching AppFolio's signing keys after this many seconds (an `APIConnectionError`). Default 10. */
+  keyFetchTimeoutSeconds?: number;
   /**
    * Reject events whose `message_sent_at` is older than this, in seconds. Default 86,400 (24h):
    * payloads only carry IDs and receivers re-fetch data, so the main replay defence is deduping
@@ -169,6 +171,7 @@ export function createWebhookVerifier(options: WebhookVerifierOptions = {}) {
   const cache = keyCache;
   const ttl = (options.keyCacheSeconds ?? 3600) * 1000;
   const maxAge = (options.maxAgeSeconds ?? 86_400) * 1000;
+  const keyFetchTimeout = (options.keyFetchTimeoutSeconds ?? 10) * 1000;
 
   async function load(force: boolean): Promise<CachedKeys> {
     const cached = cache.get(jwksURL);
@@ -176,8 +179,15 @@ export function createWebhookVerifier(options: WebhookVerifierOptions = {}) {
     if (cached && !force && now - cached.fetchedAt < ttl) return cached;
     if (cached && force && now - cached.lastRefetch < REFETCH_MIN_INTERVAL_MS) return cached;
     let response: Response;
+    let jwks: unknown;
     try {
-      response = await fetchImpl(jwksURL, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      // The timeout covers the body too: a hung key fetch must not hang the webhook handler.
+      response = await fetchImpl(jwksURL, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(keyFetchTimeout),
+      });
+      if (response.ok) jwks = await response.json();
     } catch (error) {
       if (cached) return cached;
       // Our outage, not a bad signature: answer 5xx so AppFolio retries the delivery.
@@ -196,7 +206,7 @@ export function createWebhookVerifier(options: WebhookVerifierOptions = {}) {
     }
     // Only forced (unknown-kid) refetches start the throttle window; a routine load doesn't.
     const entry = {
-      keys: await importKeys(await response.json()),
+      keys: await importKeys(jwks),
       fetchedAt: now,
       lastRefetch: force ? now : (cached?.lastRefetch ?? 0),
     };

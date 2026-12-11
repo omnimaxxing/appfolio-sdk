@@ -151,6 +151,20 @@ describe('verify', () => {
     );
   });
 
+  test('a JWKS fetch that hangs times out as a connection error', async () => {
+    // Real fetch rejects when its signal aborts; this one never answers otherwise.
+    const hanging = ((_url: string, init?: RequestInit) =>
+      new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+      })) as unknown as typeof globalThis.fetch;
+    const verifier = createWebhookVerifier({ fetch: hanging, keyFetchTimeoutSeconds: 0.05 });
+    const { body, signature } = await signWebhookPayload(event, key);
+    const started = Date.now();
+    const error = await verifier.verify(body, signature, { now: NOW }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(APIConnectionError);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
   test('a validly signed body that is not JSON is malformed', async () => {
     const verifier = createWebhookVerifier({ fetch: jwksFetch(key.jwks) as typeof globalThis.fetch });
     const { body, signature } = await signWebhookPayload('not json', key);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-11)
+
+- Webhooks: fetching AppFolio's signing keys now gives up after 10 seconds (new `keyFetchTimeoutSeconds` option)
+  with an `APIConnectionError`, so a hung key endpoint can't hang a webhook handler. An unreadable key response is
+  an `APIConnectionError` too.
+- package.json: the `appfolio-sdk` command's path is in npm's normalized form.
+
 ## 0.1.0 (2026-12-11)
 
 First version, generated from AppFolio's Database API spec snapshot **2026-12-09**.

@@ -1,6 +1,6 @@
 {
   "name": "appfolio-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial, typed TypeScript SDK for the AppFolio Database API (v0): every endpoint, OAuth, rate limits, retries, pagination, async jobs, webhooks, and a mock for tests.",
   "keywords": [
     "appfolio",
