@@ -2,7 +2,8 @@ name: Release
 
 # Publishes packages/appfolio to npm when a version tag (v1.2.3) is pushed. Uses npm trusted publishing (OIDC):
 # no npm token is stored in GitHub. npmjs.com → appfolio-sdk → Settings → Trusted Publisher must name this
-# repository and this workflow file. Running it by hand (Actions → Release → Run workflow) is always a dry run.
+# repository and this workflow file. Running it by hand (Actions → Release → Run workflow) builds and packs
+# without publishing.
 
 on:
   push:
@@ -60,6 +61,12 @@ jobs:
       - run: pnpm docs:check
       - run: pnpm check:dist
 
-      - name: Publish
+      # A manual run packs without publishing (npm publish --dry-run still refuses a version that's on npm).
+      - name: Pack (dry run)
+        if: github.event_name == 'workflow_dispatch'
         working-directory: packages/appfolio
-        run: npm publish --access public ${{ github.event_name == 'workflow_dispatch' && '--dry-run' || '' }}
+        run: npm pack --dry-run
+      - name: Publish
+        if: github.event_name == 'push'
+        working-directory: packages/appfolio
+        run: npm publish --access public

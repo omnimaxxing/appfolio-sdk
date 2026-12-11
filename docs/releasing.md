@@ -34,7 +34,8 @@ Work in a clone of this repository with `appfolio-sdk-private` checked out next 
 6. **Watch the Release workflow** (Actions tab, or `gh run watch`). It refuses a tag that doesn't match
    `package.json`, and a version already on npm, then runs the checks and publishes.
 
-To rehearse without publishing: **Actions → Release → Run workflow**. A manual run is always a dry run.
+To rehearse without publishing: **Actions → Release → Run workflow**. A manual run runs every check, then builds
+and packs the package without publishing it.
 
 ## After a release
 
