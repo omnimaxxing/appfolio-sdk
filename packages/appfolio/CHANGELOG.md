@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.1.0)
+## 0.1.0 (2026-12-11)
 
 First version, generated from AppFolio's Database API spec snapshot **2026-12-09**.
 

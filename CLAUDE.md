@@ -42,5 +42,6 @@ committed); you can't run `pnpm gen`, and spec-backed tests skip.
 - `pnpm descriptions:check [dir]`: scan the public tree (or a directory, such as an unpacked tarball) for AppFolio text
 - `pnpm spec:diff <old> <new>`: report to the private repo's `spec/diffs/` (see `docs/updating-the-spec.md`)
 - `pnpm test:live` (read-only; needs `.env.local`; writes observations to the private repo)
+- Releasing: push a `vX.Y.Z` tag; `.github/workflows/release.yml` publishes to npm. Steps in `docs/releasing.md`.
 - Before committing: `pnpm typecheck && pnpm lint && pnpm test && pnpm test:types && pnpm docs:check && pnpm check:dist
   && pnpm descriptions:check`, then (with the private spec) `pnpm gen && git diff --exit-code`

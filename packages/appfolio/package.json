@@ -78,6 +78,6 @@
   },
   "dependencies": {},
   "bin": {
-    "appfolio-sdk": "./dist/bin/appfolio-sdk.js"
+    "appfolio-sdk": "dist/bin/appfolio-sdk.js"
   }
 }
