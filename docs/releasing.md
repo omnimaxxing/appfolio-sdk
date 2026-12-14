@@ -7,7 +7,9 @@ Pushing a version tag (`v1.2.3`) publishes `packages/appfolio` to npm as `appfol
 ## One-time setup
 
 On npmjs.com: **appfolio-sdk → Settings → Trusted Publisher → GitHub Actions**, with organization or user
-`omnimaxxing`, repository `appfolio-sdk` and workflow filename `release.yml` (no environment).
+`omnimaxxing`, repository `appfolio-sdk` and workflow filename `release.yml` (no environment). The filename must match
+exactly: an entry for `release.yaml` makes the publish step fail with a 404. `npm trust list appfolio-sdk` shows the
+entry.
 
 Optional, once a tagged release has worked: under **Settings → Publishing access**, choose "Require two-factor
 authentication and disallow tokens". Trusted publishing keeps working; leaked tokens can't publish.
